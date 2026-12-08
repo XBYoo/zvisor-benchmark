@@ -1,0 +1,5 @@
+workload,fp_bits,iterations,bare_workloads_per_sec,guest_workloads_per_sec,delta_pct,verify_fails
+linear_alg-mid-100x100-sp,32,20,2.9432,2.9105,-1.11,0
+loops-all-mid-10k-sp,32,2,0.1644,0.1386,-15.72,0
+nnet_test,64,3,0.1634,0.1556,-4.80,0
+radix2-big-64k,64,200,18.7178,19.4613,+3.97,0

@@ -1,0 +1,36 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include "../../../common/boards/rock_5b/rock_5b_vm0_16m.dtsi"
+
+/ {
+	reserved-memory {
+		host_vm0_ivshmem: memory@16fd0000 {
+			reg = <0x16fd0000 0x00010000>;
+			no-map;
+		};
+	};
+};
+
+&dram {
+	reg = <0x10000000 0x06fd0000>;
+};
+
+&vm0 {
+	zephyr,zvisor-memory = <&vm0_ram &host_vm0_ram>,
+			       <&vm0_bench_shm &host_vm0_bench_shm>,
+			       <&vm0_ivshmem &host_vm0_ivshmem>;
+	zephyr,zvisor-virtual = <&vm0_gic &vm0_timer &vm0_psci &vm0_ivshmem>;
+
+	vm0_ivshmem: ivshmem@a000000 {
+		compatible = "qemu,ivshmem-flat";
+		reg = <0x0 0x0a000000 0x0 0x00001000>,
+		      <0x0 0x50100000 0x0 0x00010000>;
+		reg-names = "mmr", "shmem";
+		interrupt-parent = <&vm0_gic>;
+		interrupts = <GIC_SPI 16 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
+		status = "reserved";
+	};
+};

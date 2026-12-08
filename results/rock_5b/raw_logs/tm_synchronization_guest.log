@@ -1,0 +1,11 @@
+Secondary CPU core 1 (MPID:0x100) is up
+H,1,1,1,0x1
+B,1,24000000,0,1,2,3,1
+**** Thread-Metric Synchronization Processing Test **** Relative Time: 3
+Time Period Total:  35805260
+
+**** Thread-Metric Synchronization Processing Test **** Relative Time: 6
+Time Period Total:  35844344
+
+THREAD_METRIC COMPLETE
+ZVISOR BENCHMARK COMPLETE

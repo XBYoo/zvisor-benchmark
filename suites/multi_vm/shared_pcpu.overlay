@@ -1,0 +1,10 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Host+VM0 co-located pCPU0 contention scenario.
+ */
+
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &{/cpus/cpu@0}>;
+};

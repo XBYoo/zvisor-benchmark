@@ -1,0 +1,18 @@
+B,1,24000000,0,1,2,3,1
+**** Thread-Metric Cooperative Scheduling Test **** Relative Time: 3
+tm_cooperative_thread_0_counter: 3677265
+tm_cooperative_thread_1_counter: 3677265
+tm_cooperative_thread_2_counter: 3677265
+tm_cooperative_thread_3_counter: 3677265
+tm_cooperative_thread_4_counter: 3677264
+Time Period Total:  18386324
+
+**** Thread-Metric Cooperative Scheduling Test **** Relative Time: 6
+tm_cooperative_thread_0_counter: 7362336
+tm_cooperative_thread_1_counter: 7362336
+tm_cooperative_thread_2_counter: 7362336
+tm_cooperative_thread_3_counter: 7362336
+tm_cooperative_thread_4_counter: 7362335
+Time Period Total:  18425355
+
+THREAD_METRIC COMPLETE

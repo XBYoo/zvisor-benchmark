@@ -1,0 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Bare 2-CPU SMP overlay on QEMU virt (virtualization=on, secure=off):
+ * use PSCI SMC so secondary CPU bring-up goes to QEMU's built-in PSCI
+ * emulation when booting natively without a hypervisor.
+ */
+
+&{/psci} {
+	method = "smc";
+};

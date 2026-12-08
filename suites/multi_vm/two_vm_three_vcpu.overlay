@@ -1,0 +1,37 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * 2-VM, 3-vCPU topology (Host pCPU0, VM0 1-vCPU on pCPU1, VM1 2-vCPU on pCPU2+pCPU3).
+ */
+
+&{/cpus} {
+	cpu@3 {
+		compatible = "arm,cortex-a53";
+		reg = <3>;
+		device_type = "cpu";
+		i-cache-line-size = <64>;
+		d-cache-line-size = <64>;
+	};
+};
+
+&vm1 {
+	zephyr,zvisor-vcpus = <&vm1_cpu0 &{/cpus/cpu@2}>,
+			      <&vm1_cpu1 &{/cpus/cpu@3}>;
+
+	cpus {
+		vm1_cpu1: cpu@1 {
+			compatible = "arm,cortex-a53";
+			reg = <1>;
+			device_type = "cpu";
+			timebase-frequency = <62500000>;
+			enable-method = "psci";
+			status = "reserved";
+		};
+	};
+};
+
+&vm1_gic {
+	reg = <0x0 0x08000000 0x0 0x00010000>,
+	      <0x0 0x080a0000 0x0 0x00040000>;
+};

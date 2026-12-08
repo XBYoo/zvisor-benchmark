@@ -1,0 +1,852 @@
+{
+  "timestamp_utc": "2026-12-08T02:24:20.340729+00:00",
+  "target": "rock_5b/rk3588/smp",
+  "port": "/dev/ttyACM0",
+  "suites": {
+    "coremark": {
+      "bare": {
+        "score": 3041.499820336071,
+        "reported_score": 3041.49982,
+        "ticks": 315633752,
+        "iterations": 40000,
+        "meta": {
+          "version": 1,
+          "counter_hz": 24000000,
+          "mpidr": 0,
+          "el": 1,
+          "param0": 40000,
+          "param1": 2000,
+          "cpus": 1
+        },
+        "host": null
+      },
+      "guest": {
+        "score": 3043.955072719738,
+        "reported_score": 3043.955073,
+        "ticks": 315379162,
+        "iterations": 40000,
+        "meta": {
+          "version": 1,
+          "counter_hz": 24000000,
+          "mpidr": 0,
+          "el": 1,
+          "param0": 40000,
+          "param1": 2000,
+          "cpus": 1
+        },
+        "host": {
+          "vms": 1,
+          "total_vcpus": 1,
+          "vm0_vcpus": 1,
+          "cpu_mask": 1
+        }
+      },
+      "rows": [
+        {
+          "mode": "bare_a55",
+          "el": 1,
+          "score": "3041.50",
+          "delta_pct": "0.00"
+        },
+        {
+          "mode": "zvisor_guest_a55",
+          "el": 2,
+          "score": "3043.96",
+          "delta_pct": "+0.08"
+        }
+      ]
+    },
+    "vmexit": {
+      "bare": {
+        "timer.cntvct_pair": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 0.0,
+          "mean_ticks": 1.48,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 0.0,
+          "mean_ns": 61.666666666666664,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "sysreg.id_aa64pfr0_read": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 0.0,
+          "mean_ticks": 1.28,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 0.0,
+          "mean_ns": 53.33333333333333,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "sysreg.icc_sre_read": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 0.0,
+          "mean_ticks": 1.48,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 0.0,
+          "mean_ns": 61.666666666666664,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "mmio.gicd_typer_read": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 7.0,
+          "mean_ticks": 5.85,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 291.66666666666663,
+          "mean_ns": 243.74999999999997,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "irq.vtimer_1tick_overrun": {
+          "samples": 50,
+          "min_ticks": 2.0,
+          "p50_ticks": 2.0,
+          "mean_ticks": 4.36,
+          "p99_ticks": 68.0,
+          "max_ticks": 68.0,
+          "min_ns": 83.33333333333333,
+          "p50_ns": 83.33333333333333,
+          "mean_ns": 181.66666666666666,
+          "p99_ns": 2833.333333333333,
+          "max_ns": 2833.333333333333
+        }
+      },
+      "guest": {
+        "timer.cntvct_pair": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 0.0,
+          "mean_ticks": 1.45,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 0.0,
+          "mean_ns": 60.416666666666664,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "hvc.psci_version": {
+          "samples": 500,
+          "min_ticks": 224.0,
+          "p50_ticks": 231.0,
+          "mean_ticks": 231.32,
+          "p99_ticks": 231.0,
+          "max_ticks": 567.0,
+          "min_ns": 9333.333333333332,
+          "p50_ns": 9625.0,
+          "mean_ns": 9638.333333333332,
+          "p99_ns": 9625.0,
+          "max_ns": 23625.0
+        },
+        "hvc.psci_migrate_type": {
+          "samples": 500,
+          "min_ticks": 224.0,
+          "p50_ticks": 231.0,
+          "mean_ticks": 230.84,
+          "p99_ticks": 231.0,
+          "max_ticks": 567.0,
+          "min_ns": 9333.333333333332,
+          "p50_ns": 9625.0,
+          "mean_ns": 9618.333333333332,
+          "p99_ns": 9625.0,
+          "max_ns": 23625.0
+        },
+        "sysreg.id_aa64pfr0_read": {
+          "samples": 500,
+          "min_ticks": 231.0,
+          "p50_ticks": 231.0,
+          "mean_ticks": 234.75,
+          "p99_ticks": 238.0,
+          "max_ticks": 686.0,
+          "min_ns": 9625.0,
+          "p50_ns": 9625.0,
+          "mean_ns": 9781.25,
+          "p99_ns": 9916.666666666666,
+          "max_ns": 28583.333333333332
+        },
+        "sysreg.icc_sre_read": {
+          "samples": 500,
+          "min_ticks": 0.0,
+          "p50_ticks": 0.0,
+          "mean_ticks": 1.45,
+          "p99_ticks": 7.0,
+          "max_ticks": 7.0,
+          "min_ns": 0.0,
+          "p50_ns": 0.0,
+          "mean_ns": 60.416666666666664,
+          "p99_ns": 291.66666666666663,
+          "max_ns": 291.66666666666663
+        },
+        "mmio.gicd_typer_read": {
+          "samples": 500,
+          "min_ticks": 287.0,
+          "p50_ticks": 287.0,
+          "mean_ticks": 291.6,
+          "p99_ticks": 294.0,
+          "max_ticks": 637.0,
+          "min_ns": 11958.333333333332,
+          "p50_ns": 11958.333333333332,
+          "mean_ns": 12150.0,
+          "p99_ns": 12250.0,
+          "max_ns": 26541.666666666664
+        },
+        "mmio.ivshmem_ivpos_read": {
+          "samples": 500,
+          "min_ticks": 252.0,
+          "p50_ticks": 259.0,
+          "mean_ticks": 259.99,
+          "p99_ticks": 266.0,
+          "max_ticks": 609.0,
+          "min_ns": 10500.0,
+          "p50_ns": 10791.666666666666,
+          "mean_ns": 10832.916666666666,
+          "p99_ns": 11083.333333333332,
+          "max_ns": 25375.0
+        },
+        "mmio.ivshmem_intmask_write": {
+          "samples": 500,
+          "min_ticks": 252.0,
+          "p50_ticks": 259.0,
+          "mean_ticks": 264.69,
+          "p99_ticks": 280.0,
+          "max_ticks": 658.0,
+          "min_ns": 10500.0,
+          "p50_ns": 10791.666666666666,
+          "mean_ns": 11028.75,
+          "p99_ns": 11666.666666666666,
+          "max_ns": 27416.666666666664
+        },
+        "irq.vtimer_1tick_overrun": {
+          "samples": 50,
+          "min_ticks": 2.0,
+          "p50_ticks": 19.0,
+          "mean_ticks": 22.32,
+          "p99_ticks": 82.0,
+          "max_ticks": 82.0,
+          "min_ns": 83.33333333333333,
+          "p50_ns": 791.6666666666666,
+          "mean_ns": 930.0,
+          "p99_ns": 3416.6666666666665,
+          "max_ns": 3416.6666666666665
+        }
+      },
+      "rows": [
+        {
+          "metric": "hvc.psci_migrate_type",
+          "bare_p50_ns": "-",
+          "guest_p50_ns": "9625.0",
+          "guest_p99_ns": "9625.0",
+          "overhead_ns": "-"
+        },
+        {
+          "metric": "hvc.psci_version",
+          "bare_p50_ns": "-",
+          "guest_p50_ns": "9625.0",
+          "guest_p99_ns": "9625.0",
+          "overhead_ns": "-"
+        },
+        {
+          "metric": "irq.vtimer_1tick_overrun",
+          "bare_p50_ns": "83.3",
+          "guest_p50_ns": "791.7",
+          "guest_p99_ns": "3416.7",
+          "overhead_ns": "+708.3"
+        },
+        {
+          "metric": "mmio.gicd_typer_read",
+          "bare_p50_ns": "291.7",
+          "guest_p50_ns": "11958.3",
+          "guest_p99_ns": "12250.0",
+          "overhead_ns": "+11666.7"
+        },
+        {
+          "metric": "mmio.ivshmem_intmask_write",
+          "bare_p50_ns": "-",
+          "guest_p50_ns": "10791.7",
+          "guest_p99_ns": "11666.7",
+          "overhead_ns": "-"
+        },
+        {
+          "metric": "mmio.ivshmem_ivpos_read",
+          "bare_p50_ns": "-",
+          "guest_p50_ns": "10791.7",
+          "guest_p99_ns": "11083.3",
+          "overhead_ns": "-"
+        },
+        {
+          "metric": "sysreg.icc_sre_read",
+          "bare_p50_ns": "0.0",
+          "guest_p50_ns": "0.0",
+          "guest_p99_ns": "291.7",
+          "overhead_ns": "+0.0"
+        },
+        {
+          "metric": "sysreg.id_aa64pfr0_read",
+          "bare_p50_ns": "0.0",
+          "guest_p50_ns": "9625.0",
+          "guest_p99_ns": "9916.7",
+          "overhead_ns": "+9625.0"
+        },
+        {
+          "metric": "timer.cntvct_pair",
+          "bare_p50_ns": "0.0",
+          "guest_p50_ns": "0.0",
+          "guest_p99_ns": "291.7",
+          "overhead_ns": "+0.0"
+        }
+      ]
+    },
+    "thread_metric": {
+      "rows": [
+        {
+          "suite": "basic",
+          "label": "Basic Processing",
+          "bare_median": "398029.0",
+          "guest_median": "339145.0",
+          "delta_pct": "-14.79"
+        },
+        {
+          "suite": "cooperative",
+          "label": "Cooperative Scheduling",
+          "bare_median": "18405839.5",
+          "guest_median": "17668639.0",
+          "delta_pct": "-4.01"
+        },
+        {
+          "suite": "preemptive",
+          "label": "Preemptive Scheduling",
+          "bare_median": "10343779.5",
+          "guest_median": "10187243.0",
+          "delta_pct": "-1.51"
+        },
+        {
+          "suite": "interrupt",
+          "label": "Interrupt Processing",
+          "bare_median": "11298927.5",
+          "guest_median": "11269093.0",
+          "delta_pct": "-0.26"
+        },
+        {
+          "suite": "interrupt_preemption",
+          "label": "Interrupt Preemption",
+          "bare_median": "6137632.5",
+          "guest_median": "6021103.5",
+          "delta_pct": "-1.90"
+        },
+        {
+          "suite": "message",
+          "label": "Message Processing",
+          "bare_median": "19657729.0",
+          "guest_median": "19566643.5",
+          "delta_pct": "-0.46"
+        },
+        {
+          "suite": "synchronization",
+          "label": "Synchronization Processing",
+          "bare_median": "36102002.0",
+          "guest_median": "35824802.0",
+          "delta_pct": "-0.77"
+        },
+        {
+          "suite": "memory_allocation",
+          "label": "Memory Allocation",
+          "bare_median": "33158863.5",
+          "guest_median": "32915330.0",
+          "delta_pct": "-0.73"
+        }
+      ]
+    },
+    "kernel_latency": {
+      "rows": [
+        {
+          "metric": "condvar.signal_wake_switch",
+          "bare_p50_ns": "223.7",
+          "guest_p50_ns": "224.9",
+          "p50_delta_pct": "+0.52"
+        },
+        {
+          "metric": "events.post",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "events.post_wake_switch",
+          "bare_p50_ns": "223.7",
+          "guest_p50_ns": "224.9",
+          "p50_delta_pct": "+0.52"
+        },
+        {
+          "metric": "events.wait_satisfied",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "fifo.alloc_put",
+          "bare_p50_ns": "231.6",
+          "guest_p50_ns": "231.6",
+          "p50_delta_pct": "+0.00"
+        },
+        {
+          "metric": "fifo.get",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "fifo.get_after_alloc_put",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "fifo.put",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "fifo.put_wake_switch",
+          "bare_p50_ns": "223.7",
+          "guest_p50_ns": "224.9",
+          "p50_delta_pct": "+0.52"
+        },
+        {
+          "metric": "heap.free",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "heap.malloc",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "lifo.get",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "lifo.put",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "mutex.lock",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "mutex.unlock",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "semaphore.give",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "semaphore.give_wake_switch",
+          "bare_p50_ns": "223.7",
+          "guest_p50_ns": "224.9",
+          "p50_delta_pct": "+0.52"
+        },
+        {
+          "metric": "semaphore.take",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "stack.pop",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "stack.push",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.abort",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.create",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.resume",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.start",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.suspend",
+          "bare_p50_ns": "-60.1",
+          "guest_p50_ns": "-60.1",
+          "p50_delta_pct": "-0.00"
+        },
+        {
+          "metric": "thread.yield_cooperative",
+          "bare_p50_ns": "-68.0",
+          "guest_p50_ns": "-66.8",
+          "p50_delta_pct": "-1.72"
+        },
+        {
+          "metric": "thread.yield_preemptive",
+          "bare_p50_ns": "-68.0",
+          "guest_p50_ns": "-66.8",
+          "p50_delta_pct": "-1.72"
+        },
+        {
+          "metric": "yield_queue.depth_1",
+          "bare_p50_ns": "-68.0",
+          "guest_p50_ns": "-66.8",
+          "p50_delta_pct": "-1.72"
+        },
+        {
+          "metric": "yield_queue.depth_16",
+          "bare_p50_ns": "223.7",
+          "guest_p50_ns": "224.9",
+          "p50_delta_pct": "+0.52"
+        },
+        {
+          "metric": "yield_queue.depth_4",
+          "bare_p50_ns": "-68.0",
+          "guest_p50_ns": "-66.8",
+          "p50_delta_pct": "-1.72"
+        }
+      ]
+    },
+    "host_regression": {
+      "rows": [
+        {
+          "metric": "condvar.signal_wake_switch",
+          "native_el1_p50_ns": "1974.3",
+          "native_el2_p50_ns": "1974.3",
+          "zvisor_host_p50_ns": "1099.3",
+          "zvisor_vs_el1_pct": "-44.32"
+        },
+        {
+          "metric": "events.post",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-0.13"
+        },
+        {
+          "metric": "events.post_wake_switch",
+          "native_el1_p50_ns": "1974.3",
+          "native_el2_p50_ns": "1974.3",
+          "zvisor_host_p50_ns": "2266.0",
+          "zvisor_vs_el1_pct": "+14.77"
+        },
+        {
+          "metric": "events.wait_satisfied",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "fifo.alloc_put",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-0.13"
+        },
+        {
+          "metric": "fifo.get",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "fifo.get_after_alloc_put",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-0.13"
+        },
+        {
+          "metric": "fifo.put",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "-126.07"
+        },
+        {
+          "metric": "fifo.put_wake_switch",
+          "native_el1_p50_ns": "1391.0",
+          "native_el2_p50_ns": "1391.0",
+          "zvisor_host_p50_ns": "2266.0",
+          "zvisor_vs_el1_pct": "+62.91"
+        },
+        {
+          "metric": "heap.free",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "heap.malloc",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "lifo.get",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "lifo.put",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "mutex.lock",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "mutex.unlock",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-484.95"
+        },
+        {
+          "metric": "semaphore.give",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-484.95"
+        },
+        {
+          "metric": "semaphore.give_wake_switch",
+          "native_el1_p50_ns": "1099.3",
+          "native_el2_p50_ns": "1099.3",
+          "zvisor_host_p50_ns": "2266.0",
+          "zvisor_vs_el1_pct": "+106.13"
+        },
+        {
+          "metric": "semaphore.take",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "stack.pop",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "stack.push",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "-126.07"
+        },
+        {
+          "metric": "thread.abort",
+          "native_el1_p50_ns": "231.6",
+          "native_el2_p50_ns": "230.7",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-0.13"
+        },
+        {
+          "metric": "thread.create",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "231.3",
+          "zvisor_vs_el1_pct": "-484.95"
+        },
+        {
+          "metric": "thread.resume",
+          "native_el1_p50_ns": "523.2",
+          "native_el2_p50_ns": "522.4",
+          "zvisor_host_p50_ns": "523.0",
+          "zvisor_vs_el1_pct": "-0.06"
+        },
+        {
+          "metric": "thread.start",
+          "native_el1_p50_ns": "523.2",
+          "native_el2_p50_ns": "522.4",
+          "zvisor_host_p50_ns": "814.6",
+          "zvisor_vs_el1_pct": "+55.69"
+        },
+        {
+          "metric": "thread.suspend",
+          "native_el1_p50_ns": "-60.1",
+          "native_el2_p50_ns": "-61.0",
+          "zvisor_host_p50_ns": "-60.4",
+          "zvisor_vs_el1_pct": "+0.49"
+        },
+        {
+          "metric": "thread.yield_cooperative",
+          "native_el1_p50_ns": "516.0",
+          "native_el2_p50_ns": "516.0",
+          "zvisor_host_p50_ns": "516.0",
+          "zvisor_vs_el1_pct": "+0.00"
+        },
+        {
+          "metric": "thread.yield_preemptive",
+          "native_el1_p50_ns": "516.0",
+          "native_el2_p50_ns": "516.0",
+          "zvisor_host_p50_ns": "516.0",
+          "zvisor_vs_el1_pct": "+0.00"
+        },
+        {
+          "metric": "yield_queue.depth_1",
+          "native_el1_p50_ns": "224.3",
+          "native_el2_p50_ns": "224.3",
+          "zvisor_host_p50_ns": "516.0",
+          "zvisor_vs_el1_pct": "+130.04"
+        },
+        {
+          "metric": "yield_queue.depth_16",
+          "native_el1_p50_ns": "-67.4",
+          "native_el2_p50_ns": "-67.4",
+          "zvisor_host_p50_ns": "807.6",
+          "zvisor_vs_el1_pct": "-1298.70"
+        },
+        {
+          "metric": "yield_queue.depth_4",
+          "native_el1_p50_ns": "224.3",
+          "native_el2_p50_ns": "224.3",
+          "zvisor_host_p50_ns": "516.0",
+          "zvisor_vs_el1_pct": "+130.04"
+        }
+      ]
+    },
+    "mem_io": {
+      "rows": [
+        {
+          "metric": "io.emulated_gicd_read",
+          "unit": "ops/s",
+          "bare_median": "5352960.86",
+          "guest_median": "82229.80",
+          "delta_pct": "-98.46"
+        },
+        {
+          "metric": "io.emulated_ivshmem_rw",
+          "unit": "ops/s",
+          "bare_median": "-",
+          "guest_median": "92744.93",
+          "delta_pct": "-"
+        },
+        {
+          "metric": "mem.k_heap_alloc_free",
+          "unit": "ops/s",
+          "bare_median": "2549502.85",
+          "guest_median": "2567641.30",
+          "delta_pct": "+0.71"
+        },
+        {
+          "metric": "mem.k_mem_slab_alloc_free",
+          "unit": "ops/s",
+          "bare_median": "12176189.46",
+          "guest_median": "12090314.65",
+          "delta_pct": "-0.71"
+        },
+        {
+          "metric": "mem.ptr_chase_4m",
+          "unit": "ops/s",
+          "bare_median": "8685853.84",
+          "guest_median": "8497658.28",
+          "delta_pct": "-2.17"
+        },
+        {
+          "metric": "mem.stream_copy_256k",
+          "unit": "MiB/s",
+          "bare_median": "6589.76",
+          "guest_median": "6488.30",
+          "delta_pct": "-1.54"
+        },
+        {
+          "metric": "mem.stream_copy_2m",
+          "unit": "MiB/s",
+          "bare_median": "6573.26",
+          "guest_median": "6507.28",
+          "delta_pct": "-1.00"
+        },
+        {
+          "metric": "mem.stream_copy_32k",
+          "unit": "MiB/s",
+          "bare_median": "10419.67",
+          "guest_median": "10277.00",
+          "delta_pct": "-1.37"
+        },
+        {
+          "metric": "mem.stream_triad_256k",
+          "unit": "MiB/s",
+          "bare_median": "2357.27",
+          "guest_median": "1838.08",
+          "delta_pct": "-22.03"
+        },
+        {
+          "metric": "mem.stream_triad_2m",
+          "unit": "MiB/s",
+          "bare_median": "2620.27",
+          "guest_median": "1991.58",
+          "delta_pct": "-23.99"
+        },
+        {
+          "metric": "mem.stream_triad_32k",
+          "unit": "MiB/s",
+          "bare_median": "2455.35",
+          "guest_median": "1933.59",
+          "delta_pct": "-21.25"
+        }
+      ]
+    }
+  }
+}

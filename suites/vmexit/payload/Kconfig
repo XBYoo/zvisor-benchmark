@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor VMExit Microbenchmark Payload"
+
+source "Kconfig.zephyr"
+
+config ZVISOR_VMEXIT_SAMPLES
+	int "Number of measured samples per operation"
+	default 500
+
+config ZVISOR_VMEXIT_GUEST_MODE
+	bool "Enable Guest-only hypercall and emulated vdev traps"
+	default n
+
+config ZVISOR_VMEXIT_XEN_MODE
+	bool "Use Xen Dom0less GICD/UART addresses"
+	default n

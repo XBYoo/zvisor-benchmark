@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+source "Kconfig.zephyr"
+
+config ZVISOR_NEIGHBOR_STRESS
+	bool "Run continuous memory + ALU + HVC trap stress in neighbor VM1"
+	default n

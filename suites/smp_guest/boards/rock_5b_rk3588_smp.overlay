@@ -1,0 +1,29 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * ROCK 5B 2-vCPU SMP Guest: Host a55_cpu0, VM0 vCPU0=a55_cpu1, vCPU1=a55_cpu2.
+ */
+
+#include "../../../common/boards/rock_5b/rock_5b_vm0_16m.dtsi"
+
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &a55_cpu1>,
+			      <&vm0_cpu1 &a55_cpu2>;
+
+	cpus {
+		vm0_cpu1: cpu@1 {
+			compatible = "arm,cortex-a55";
+			reg = <1>;
+			device_type = "cpu";
+			timebase-frequency = <24000000>;
+			enable-method = "psci";
+			status = "reserved";
+		};
+	};
+};
+
+&vm0_gic {
+	reg = <0x0 0xfe600000 0x0 0x00010000>,
+	      <0x0 0xfe680000 0x0 0x00040000>;
+};

@@ -1,0 +1,12 @@
+B,1,24000000,0,1,3,2000000,1
+M,mem.stream_copy_32k,bytes,287917,131072000
+M,mem.stream_triad_32k,bytes,1832733,196608000
+M,mem.stream_copy_256k,bytes,455252,131072000
+M,mem.stream_triad_256k,bytes,1908984,196608000
+M,mem.stream_copy_2m,bytes,467348,134217728
+M,mem.stream_triad_2m,bytes,1758596,201326592
+M,mem.ptr_chase_4m,ops,5526227,2000000
+M,mem.k_heap_alloc_free,ops,470680,50000
+M,mem.k_mem_slab_alloc_free,ops,98553,50000
+M,io.emulated_gicd_read,ops,8967,2000
+MEM_IO BENCHMARK COMPLETE

@@ -1,0 +1,19 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/delete-node/ &sram0;
+
+/ {
+	chosen {
+		zephyr,sram = &sram_bench;
+	};
+
+	soc {
+		sram_bench: memory@47000000 {
+			compatible = "mmio-sram";
+			reg = <0x0 0x47000000 0x0 0x01000000>;
+		};
+	};
+};

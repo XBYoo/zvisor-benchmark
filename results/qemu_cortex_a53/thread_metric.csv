@@ -1,0 +1,9 @@
+suite,label,bare_median,guest_median,delta_pct
+basic,Basic Processing,413600.5,408098.0,-1.33
+cooperative,Cooperative Scheduling,2200024.5,2232628.5,+1.48
+preemptive,Preemptive Scheduling,1332260.5,1334773.0,+0.19
+interrupt,Interrupt Processing,538573.5,531993.5,-1.22
+interrupt_preemption,Interrupt Preemption,406738.0,406705.5,-0.01
+message,Message Processing,2023260.5,2291712.0,+13.27
+synchronization,Synchronization Processing,2699852.0,2669847.0,-1.11
+memory_allocation,Memory Allocation,2577323.0,2547104.0,-1.17

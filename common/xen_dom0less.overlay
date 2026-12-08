@@ -1,0 +1,64 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Xen ARM64 Dom0less guest memory/GICv3/vPL011 mapping for qemu_cortex_a53 payloads.
+ * Matches Xen public/arch-arm.h:
+ *   GUEST_RAM0_BASE         = 0x40000000 (16 MiB assigned in Dom0less DT)
+ *   GUEST_GICV3_GICD_BASE   = 0x03001000
+ *   GUEST_GICV3_GICR0_BASE  = 0x03020000
+ *   GUEST_PL011_BASE        = 0x22000000 (vPL011, SPI 0 = INTID 32)
+ */
+
+#include <zephyr/dt-bindings/interrupt-controller/arm-gic.h>
+
+/delete-node/ &sram0;
+/delete-node/ &ramfb0;
+/delete-node/ &fwcfg0;
+/delete-node/ &virtio_mmio3;
+/delete-node/ &pcie;
+/delete-node/ &its;
+
+/ {
+	chosen {
+		zephyr,sram = &xen_ram;
+		zephyr,console = &xen_uart;
+		zephyr,shell-uart = &xen_uart;
+		/delete-property/ zephyr,flash;
+		/delete-property/ zephyr,pcie-controller;
+		/delete-property/ zephyr,display;
+		/delete-property/ zephyr,touch;
+	};
+
+	psci {
+		method = "hvc";
+	};
+
+	soc {
+		xen_ram: memory@40000000 {
+			compatible = "mmio-sram";
+			reg = <0x0 0x40000000 0x0 0x01000000>;
+		};
+
+		xen_uart: uart@22000000 {
+			compatible = "arm,pl011";
+			reg = <0x0 0x22000000 0x0 0x00001000>;
+			interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+			interrupt-names = "irq_0";
+			clocks = <&uartclk>;
+			current-speed = <115200>;
+			status = "okay";
+		};
+	};
+};
+
+&gic {
+	reg = <0x0 0x03001000 0x0 0x00010000>,
+	      <0x0 0x03020000 0x0 0x00040000>;
+};
+
+&uart0 {
+	status = "disabled";
+};

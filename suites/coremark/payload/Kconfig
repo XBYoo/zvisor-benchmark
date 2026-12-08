@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor CoreMark Payload"
+
+source "Kconfig.zephyr"
+
+config ZVISOR_COREMARK_SOURCE_DIR
+	string "Path to unmodified EEMBC CoreMark source directory"
+	default ""
+
+config ZVISOR_COREMARK_ITERATIONS
+	int "Number of CoreMark iterations"
+	default 41000

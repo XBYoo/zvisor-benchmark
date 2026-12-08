@@ -1,0 +1,79 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+menu "ZVisor Out-of-Tree Benchmark Module"
+
+config ZVISOR_BENCH_PAYLOAD
+	bool "Enable ZVisor benchmark payload metadata and timing helpers"
+	default n
+	help
+	  Provides hardware metadata reporting (CNTFRQ_EL0, MPIDR_EL1, CurrentEL)
+	  and completion signaling helpers for Native and Guest benchmark payloads.
+
+config ZVISOR_BENCH_GUEST_SHM_CONSOLE
+	bool "Route Guest printk/stdout output into ZVisor shared memory buffer"
+	default n
+	select PRINTK
+	select CONSOLE
+	select CONSOLE_HAS_DRIVER
+	select STDOUT_CONSOLE
+	help
+	  Captures Guest benchmark text output into the devicetree-aliased
+	  bench-shm shared memory region instead of requiring an emulated UART.
+	  Compatible with upstream ZVisor (devel-2026-11-29+) where console
+	  emulation is removed from the core hypervisor.
+
+config ZVISOR_BENCH_HOST
+	bool "Enable ZVisor benchmark Host collector harness"
+	default n
+	depends on ZVISOR
+	help
+	  Polls Guest shared-memory benchmark buffer using only the public
+	  <zephyr/zvisor/zvisor.h> API, stops VMs on completion or fault,
+	  and flushes captured output once to the Host console.
+
+config ZVISOR_BENCH_ENABLE_EL2_SUPPORT
+	bool "Out-of-tree board enablement for ARM64 EL2 kernel support (e.g. RK3588 ROCK 5B)"
+	default n
+	select ARM64_KERNEL_EL2_SUPPORTED
+	help
+	  Allows building upstream ZVisor (devel-2026-11-29) on physical ARM64
+	  boards (such as Radxa ROCK 5B / RK3588) whose upstream board Kconfig
+	  does not yet select ARM64_KERNEL_EL2_SUPPORTED, with zero modification
+	  to the ZVisor repository.
+
+config ZVISOR_BENCH_ENABLE_EL2_SUPPORT
+	bool "Enable ARM64_KERNEL_EL2_SUPPORTED from external benchmark module"
+	default n
+	select ARM64_KERNEL_EL2_SUPPORTED
+	help
+	  Allows out-of-tree ZVisor Host benchmarking on ARM64 boards (such as
+	  Radxa ROCK 5B / RK3588) before upstream board Kconfig selects
+	  ARM64_KERNEL_EL2_SUPPORTED, with zero modifications to Zephyr/ZVisor.
+
+config ZVISOR_BENCH_RAMLOG
+	bool "Mirror Host/Bare console output to uncached DRAM with auto-reboot"
+	default n
+	help
+	  Designed for physical silicon bring-up (e.g. Radxa ROCK 5B over Type-C
+	  U-Boot CDC ACM console): mirrors console output to uncached DRAM and
+	  triggers PSCI warm reset upon benchmark completion or timeout so the
+	  runner can read results back from U-Boot.
+
+if ZVISOR_BENCH_RAMLOG
+
+config ZVISOR_BENCH_RAMLOG_PHYS
+	hex "Physical DRAM base address for RAMLOG buffer"
+	default 0x18000000
+
+config ZVISOR_BENCH_RAMLOG_SIZE
+	hex "Size of RAMLOG buffer in bytes"
+	default 0x10000
+
+config ZVISOR_BENCH_RAMLOG_TIMEOUT_SEC
+	int "Watchdog timeout in seconds before auto-reboot"
+	default 60
+
+endif # ZVISOR_BENCH_RAMLOG
+
+endmenu

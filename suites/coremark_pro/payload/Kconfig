@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor CoreMark-PRO FP Benchmark Payload"
+
+config ZVISOR_COREMARK_PRO_SOURCE_DIR
+	string "Path to unmodified EEMBC CoreMark-PRO source directory"
+	default "$(COREMARK_PRO_SOURCE_DIR)"
+	help
+	  Directory containing unmodified EEMBC CoreMark-PRO sources.
+
+choice ZVISOR_CMPRO_WORKLOAD
+	prompt "Select a CoreMark-PRO floating-point workload"
+	default ZVISOR_CMPRO_LINEAR_ALG
+
+config ZVISOR_CMPRO_LINEAR_ALG
+	bool "LINPACK 100x100 single-precision (linear_alg-mid-100x100-sp)"
+
+config ZVISOR_CMPRO_LOOPS
+	bool "Livermore Loops 10k single-precision (loops-all-mid-10k-sp)"
+
+config ZVISOR_CMPRO_NNET
+	bool "Neural Network double-precision (nnet_test)"
+
+config ZVISOR_CMPRO_RADIX2
+	bool "64K Radix-2 FFT double-precision (radix2-big-64k)"
+
+endchoice
+
+config ZVISOR_CMPRO_ITERATIONS
+	int "CoreMark-PRO workload iteration count (0 for workload default)"
+	default 0
+	range 0 100000
+
+source "Kconfig.zephyr"
