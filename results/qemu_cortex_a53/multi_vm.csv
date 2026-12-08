@@ -1,0 +1,4 @@
+metric,unit,quiet_2vm_2vcpu,noisy_2vm_2vcpu,noisy_vs_quiet_pct,colocated_cpu0,colocated_vs_quiet_pct,noisy_2vm_3vcpu,v3_vs_quiet_pct
+vm0.alu_compute,ops/s,283026472.26,281547764.92,-0.52,281068603.94,-0.69,280252368.83,-0.98
+vm0.mem_stream_1m,MiB/s,2710.58,2765.82,+2.04,2715.34,+0.18,2705.30,-0.19
+vm0.rtos_preempt_pingpong,ops/s,380257.20,378076.92,-0.57,371536.31,-2.29,377272.27,-0.78

@@ -1,0 +1,21 @@
+Secondary CPU core 1 (MPID:0x100) is up
+H,1,1,1,0x1
+B,1,24000000,0,1,2,3,1
+**** Thread-Metric Cooperative Scheduling Test **** Relative Time: 3
+tm_cooperative_thread_0_counter: 3622764
+tm_cooperative_thread_1_counter: 3622764
+tm_cooperative_thread_2_counter: 3622763
+tm_cooperative_thread_3_counter: 3622763
+tm_cooperative_thread_4_counter: 3622763
+Time Period Total:  18113817
+
+**** Thread-Metric Cooperative Scheduling Test **** Relative Time: 6
+tm_cooperative_thread_0_counter: 7255225
+tm_cooperative_thread_1_counter: 7255225
+tm_cooperative_thread_2_counter: 7255225
+tm_cooperative_thread_3_counter: 7255225
+tm_cooperative_thread_4_counter: 7255225
+Time Period Total:  18162308
+
+THREAD_METRIC COMPLETE
+ZVISOR BENCHMARK COMPLETE

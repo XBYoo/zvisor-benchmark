@@ -1,0 +1,4 @@
+mode,iterations,median_iter_per_sec,delta_vs_bare_pct
+bare_cpu1,30000,2550.11,0.00
+zvisor_guest_cpu1,30000,2511.12,-1.53
+zvisor_guest_cpu0_colocated,30000,2511.30,-1.52

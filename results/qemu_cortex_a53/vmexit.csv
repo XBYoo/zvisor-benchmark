@@ -1,0 +1,11 @@
+metric,bare_p50_ns,guest_p50_ns,guest_p99_ns,overhead_ns
+hvc.psci_migrate_type,-,176848.0,189600.0,-
+hvc.psci_version,-,177040.0,190080.0,-
+irq.vtimer_1tick_overrun,1904.0,9997568.0,10135664.0,+9995664.0
+mmio.gicd_typer_read,1040.0,206576.0,221904.0,+205536.0
+mmio.ivshmem_intmask_write,-,190672.0,215312.0,-
+mmio.ivshmem_ivpos_read,-,190736.0,209696.0,-
+mmio.passthrough_pl031_read,1136.0,1136.0,1152.0,+0.0
+sysreg.icc_sre_read,320.0,320.0,336.0,+0.0
+sysreg.id_aa64pfr0_read,448.0,177232.0,210144.0,+176784.0
+timer.cntvct_pair,320.0,320.0,336.0,+0.0

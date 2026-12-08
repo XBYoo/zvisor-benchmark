@@ -1,0 +1,7 @@
+metric,unit,bare_2cpu,guest_2vcpu,delta_pct
+smp.alu_1vcpu,ops/s,285440067.52,274924610.17,-3.68
+smp.alu_2vcpu,ops/s,569240864.94,514426049.71,-9.63
+smp.cross_cpu_ipi_pingpong,ops/s,36516.88,897.88,-97.54
+smp.mem_copy_1vcpu,MiB/s,7462.60,2442.21,-67.27
+smp.mem_copy_2vcpu,MiB/s,7645.05,4534.17,-40.69
+smp.spinlock_2cpu,ops/s,2528418.16,2309517.89,-8.66

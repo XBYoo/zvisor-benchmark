@@ -1,0 +1,17 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Single-VM (16 MiB RAM + 64 KiB bench-shm) devicetree template
+ * for large working-set suites (CoreMark-PRO, STREAM/TLB mem_io).
+ */
+
+#include "qemu_vm0_2m.dtsi"
+
+&host_vm0_ram {
+	reg = <0x0 0x47000000 0x0 0x01000000>;
+};
+
+&vm0_ram {
+	reg = <0x0 0x47000000 0x0 0x01000000>;
+};

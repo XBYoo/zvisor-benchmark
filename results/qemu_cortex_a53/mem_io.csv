@@ -1,0 +1,13 @@
+metric,unit,bare_median,guest_median,delta_pct
+io.emulated_gicd_read,ops/s,1281118.37,4725.81,-99.63
+io.emulated_ivshmem_rw,ops/s,-,5146.07,-
+io.passthrough_pl031_read,ops/s,1311931.70,1234684.48,-5.89
+mem.k_heap_alloc_free,ops/s,396102.70,418222.96,+5.58
+mem.k_mem_slab_alloc_free,ops/s,915284.22,895265.15,-2.19
+mem.ptr_chase_4m,ops/s,3146591.52,27532772.81,+775.00
+mem.stream_copy_256k,MiB/s,4561.28,3339.04,-26.80
+mem.stream_copy_2m,MiB/s,3698.74,2850.13,-22.94
+mem.stream_copy_32k,MiB/s,8224.68,8169.09,-0.68
+mem.stream_triad_256k,MiB/s,2234.05,1922.61,-13.94
+mem.stream_triad_2m,MiB/s,2162.71,2910.66,+34.58
+mem.stream_triad_32k,MiB/s,3190.62,3156.02,-1.08

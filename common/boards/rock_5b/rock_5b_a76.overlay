@@ -1,0 +1,10 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Pin VM0 vCPU0 to Cortex-A76 big core (a76_cpu0, MPIDR 0x400).
+ */
+
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &a76_cpu0>;
+};

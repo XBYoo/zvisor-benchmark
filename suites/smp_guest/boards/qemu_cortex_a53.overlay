@@ -1,0 +1,47 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Single 2-vCPU SMP Guest topology (Host pCPU0, VM0 vCPU0=pCPU1, vCPU1=pCPU2).
+ */
+
+#include "../../../common/qemu_vm0_2m.dtsi"
+
+&{/cpus} {
+	cpu@2 {
+		compatible = "arm,cortex-a53";
+		reg = <2>;
+		device_type = "cpu";
+		i-cache-line-size = <64>;
+		d-cache-line-size = <64>;
+	};
+};
+
+&host_vm0_ram {
+	reg = <0x0 0x47000000 0x0 0x00400000>;
+};
+
+&vm0_ram {
+	reg = <0x0 0x47000000 0x0 0x00400000>;
+};
+
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &{/cpus/cpu@1}>,
+			      <&vm0_cpu1 &{/cpus/cpu@2}>;
+
+	cpus {
+		vm0_cpu1: cpu@1 {
+			compatible = "arm,cortex-a53";
+			reg = <1>;
+			device_type = "cpu";
+			timebase-frequency = <62500000>;
+			enable-method = "psci";
+			status = "reserved";
+		};
+	};
+};
+
+&vm0_gic {
+	reg = <0x0 0x08000000 0x0 0x00010000>,
+	      <0x0 0x080a0000 0x0 0x00040000>;
+};

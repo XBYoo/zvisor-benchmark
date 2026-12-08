@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor Kernel Latency Payload"
+
+source "${ZEPHYR_BASE}/tests/benchmarks/kernel_latency/Kconfig"

@@ -1,0 +1,11 @@
+suite,metric,unit,bare,guest_a55opt,delta_pct
+mem_io_a55_parity,mem.stream_copy_32k,MiB/s,10419.67,10277.00,-1.37
+mem_io_a55_parity,mem.stream_copy_256k,MiB/s,6589.76,6484.17,-1.60
+mem_io_a55_parity,mem.stream_copy_2m,MiB/s,6573.26,6507.08,-1.01
+mem_io_a55_parity,mem.stream_triad_32k,MiB/s,2455.35,2427.20,-1.15
+mem_io_a55_parity,mem.stream_triad_256k,MiB/s,2357.27,2329.91,-1.16
+mem_io_a55_parity,mem.stream_triad_2m,MiB/s,2620.27,2615.13,-0.20
+mem_io_a55_parity,mem.ptr_chase_4m,ops/s,8685853.84,8493269.26,-2.22
+thread_metric_a55_parity,basic,ops/period,398029.0,395368.0,-0.67
+thread_metric_a55_parity,cooperative,ops/period,18405839.5,18138062.5,-1.45
+thread_metric_a55_parity,preemptive,ops/period,10343779.5,10242409.5,-0.98

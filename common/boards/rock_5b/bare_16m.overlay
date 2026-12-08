@@ -1,0 +1,11 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * ROCK 5B Native Bare overlay: places Zephyr in the exact same 16 MiB physical
+ * DRAM window (0x17000000..0x18000000) used by ZVisor VM0 Guest.
+ */
+
+&dram {
+	reg = <0x17000000 DT_SIZE_M(16)>;
+};

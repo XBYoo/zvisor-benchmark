@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+name: zvisor_benchmark
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor Thread-Metric Benchmark Payload"
+
+choice ZVISOR_TM_TEST
+	prompt "Select a Thread-Metric test to execute"
+	default ZVISOR_TM_PREEMPTIVE
+
+config ZVISOR_TM_BASIC
+	bool "Basic processing"
+
+config ZVISOR_TM_COOPERATIVE
+	bool "Cooperative context switching"
+
+config ZVISOR_TM_INTERRUPT
+	bool "Interrupt processing"
+	select TEST
+	select IRQ_OFFLOAD
+
+config ZVISOR_TM_INTERRUPT_PREEMPTION
+	bool "Interrupt processing preemption"
+	select TEST
+	select IRQ_OFFLOAD
+
+config ZVISOR_TM_MEMORY_ALLOCATION
+	bool "Memory allocation"
+
+config ZVISOR_TM_MESSAGE
+	bool "Message processing"
+
+config ZVISOR_TM_PREEMPTIVE
+	bool "Preemptive context switching"
+
+config ZVISOR_TM_SYNCHRONIZATION
+	bool "Synchronization processing"
+
+endchoice
+
+config ZVISOR_TM_DURATION_SEC
+	int "Thread-Metric reporting period duration in seconds"
+	default 2
+	range 1 300
+
+config ZVISOR_TM_PERIODS
+	int "Number of Thread-Metric reporting periods"
+	default 2
+	range 1 10
+
+source "Kconfig.zephyr"

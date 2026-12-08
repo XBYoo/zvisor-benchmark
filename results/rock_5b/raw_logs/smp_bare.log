@@ -1,0 +1,9 @@
+Secondary CPU core 1 (MPID:0x100) is up
+B,1,24000000,0,1,2000,2,2
+SMP,smp.cross_cpu_ipi_pingpong,ops,196721,4000
+SMP,smp.spinlock_2cpu,ops,670327,80000
+SMP,smp.alu_1vcpu,ops,4117757,20000000
+SMP,smp.alu_2vcpu,ops,4117841,40000000
+SMP,smp.mem_copy_1vcpu,bytes,146839,41943040
+SMP,smp.mem_copy_2vcpu,bytes,147476,83886080
+SMP_GUEST BENCHMARK COMPLETE

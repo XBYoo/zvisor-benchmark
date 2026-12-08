@@ -1,0 +1,9 @@
+B,1,24000000,0,1,2,3,1
+**** Thread-Metric Interrupt Preemption Processing Test **** Relative Time: 3
+Time Period Total:  6136531
+
+**** Thread-Metric Interrupt Preemption Processing Test **** Relative Time: 6
+Time Period Total:  6138734
+
+THREAD_METRIC COMPLETE
+E: Invalid system reset type issued

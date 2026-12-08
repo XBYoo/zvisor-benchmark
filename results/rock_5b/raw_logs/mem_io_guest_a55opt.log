@@ -1,0 +1,16 @@
+Secondary CPU core 1 (MPID:0x100) is up
+H,1,1,1,0x1
+B,1,24000000,0,1,3,2000000,1
+M,mem.stream_copy_32k,bytes,291914,131072000
+M,mem.stream_triad_32k,bytes,1853985,196608000
+M,mem.stream_copy_256k,bytes,462665,131072000
+M,mem.stream_triad_256k,bytes,1931405,196608000
+M,mem.stream_copy_2m,bytes,472101,134217728
+M,mem.stream_triad_2m,bytes,1762054,201326592
+M,mem.ptr_chase_4m,ops,5651534,2000000
+M,mem.k_heap_alloc_free,ops,474698,50000
+M,mem.k_mem_slab_alloc_free,ops,99246,50000
+M,io.emulated_gicd_read,ops,582946,2000
+M,io.emulated_ivshmem_rw,ops,1035727,4000
+MEM_IO BENCHMARK COMPLETE
+ZVISOR BENCHMARK COMPLETE
