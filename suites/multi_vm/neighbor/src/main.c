@@ -6,13 +6,14 @@
 #include <stdint.h>
 #include <zephyr/kernel.h>
 
+#if defined(CONFIG_ZVISOR_NEIGHBOR_STRESS)
 #define STRESS_ELEMS (64U * 1024U) /* 512 KiB per worker */
 
 static uint64_t stress_a[2][STRESS_ELEMS] __aligned(64);
 static uint64_t stress_b[2][STRESS_ELEMS] __aligned(64);
 static volatile uint64_t stress_sink[2];
 
-#if defined(CONFIG_ZVISOR_NEIGHBOR_STRESS) && defined(CONFIG_SMP)
+#if defined(CONFIG_SMP)
 static K_THREAD_STACK_DEFINE(stress1_stack, 4096);
 static struct k_thread stress1_thread;
 #endif
@@ -25,7 +26,6 @@ static ALWAYS_INLINE uint64_t psci_version_hvc(void)
 	return x0;
 }
 
-#if defined(CONFIG_ZVISOR_NEIGHBOR_STRESS)
 static void stress_loop(uintptr_t idx)
 {
 	uint64_t acc = 0xdeadbeefcafebabeULL ^ (idx * 0x9e3779b97f4a7c15ULL);

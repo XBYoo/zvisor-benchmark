@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  sysbuild: true
+  tags:
+    - benchmark
+    - zvisor_bench
+    - lifecycle
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "^B,1,"
+      - "^L,lifecycle\\.cold_boot_to_main,"
+      - "LIFECYCLE_BOOT BENCHMARK COMPLETE"
+  platform_allow:
+    - qemu_cortex_a53/qemu_cortex_a53/smp_el2
+    - rock_5b_plus/rk3588/smp
+  integration_platforms:
+    - qemu_cortex_a53/qemu_cortex_a53/smp_el2
+  timeout: 120
+
+tests:
+  zvisor.zvisor_bench.lifecycle_boot: {}

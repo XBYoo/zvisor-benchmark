@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  tags:
+    - benchmark
+    - zvisor_bench
+    - cpu
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "Iterations/Sec\\s*:\\s*[0-9.]+"
+      - "Correct operation validated\\."
+      - "COREMARK BENCHMARK COMPLETE"
+  platform_allow:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+    - rock_5b_plus/rk3588/smp
+  integration_platforms:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+  timeout: 120
+
+tests:
+  zvisor_bench.coremark:
+    extra_configs:
+      - CONFIG_ZVISOR_COREMARK_ITERATIONS=0
