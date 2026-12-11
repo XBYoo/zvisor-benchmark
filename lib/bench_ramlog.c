@@ -42,6 +42,9 @@ static bool line_is_pass(const char *s)
 	       strstr(s, "VMEXIT BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "MEM_IO BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "IVSHMEM BENCHMARK COMPLETE") != NULL ||
+	       strstr(s, "IVSHMEM_IPC BENCHMARK COMPLETE") != NULL ||
+	       strstr(s, "LIFECYCLE_BOOT BENCHMARK COMPLETE") != NULL ||
+	       strstr(s, "IRQ_LATENCY BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "MULTI_VM BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "SMP_GUEST BENCHMARK COMPLETE") != NULL;
 }

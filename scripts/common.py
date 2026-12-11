@@ -532,17 +532,18 @@ def parse_kernel_latency(text: str) -> dict[str, Any]:
     return {"metrics": metrics, "freq_hz": freq_hz, "meta": meta, "host": host}
 
 
-def parse_vmexit(text: str) -> dict[str, Any]:
+def parse_latency_records(text: str, prefix: str, complete_marker: str) -> dict[str, Any]:
+    """Parse PREFIX,name,samples,min,p50,mean,p99,max tick records and convert to ns."""
     clean = strip_ansi(text)
-    if "VMEXIT BENCHMARK COMPLETE" not in clean:
-        raise ValueError("vmexit missing COMPLETE marker")
+    if complete_marker not in clean:
+        raise ValueError(f"missing completion marker: {complete_marker}")
     meta, host = parse_metadata_and_host(clean)
     freq_hz = meta["counter_hz"] if meta else 62500000
     ns_per_tick = 1e9 / freq_hz
     metrics: dict[str, dict[str, float]] = {}
     for raw in clean.splitlines():
         line = raw.strip()
-        if line.startswith("V,"):
+        if line.startswith(f"{prefix},"):
             p = line.split(",")
             if len(p) == 8:
                 metrics[p[1]] = {
@@ -559,8 +560,12 @@ def parse_vmexit(text: str) -> dict[str, Any]:
                     "max_ns": float(p[7]) * ns_per_tick,
                 }
     if not metrics:
-        raise ValueError("vmexit parsed 0 metrics")
+        raise ValueError(f"parsed 0 {prefix}, records")
     return {"metrics": metrics, "freq_hz": freq_hz, "meta": meta, "host": host}
+
+
+def parse_vmexit(text: str) -> dict[str, Any]:
+    return parse_latency_records(text, "V", "VMEXIT BENCHMARK COMPLETE")
 
 
 def parse_rate_records(text: str, prefix: str, complete_marker: str) -> dict[str, Any]:

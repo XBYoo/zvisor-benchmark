@@ -10,3 +10,4 @@
 &{/psci} {
 	method = "smc";
 };
+

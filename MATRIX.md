@@ -13,6 +13,7 @@
 | **D5** | Stage-2 内存带宽/TLB 与持续 I/O | `suites/mem_io` | STREAM Copy/Triad（32K/256K/2M）、4M 随机指针追踪、`k_heap`/`k_mem_slab`、模拟 vs 直通 MMIO | ✅ 实测通过 | ✅ 实测通过（含 `-mcpu` 对齐） |
 | **D6** | 多核与多 VM 并发隔离与扩展性 | `suites/multi_vm`<br>`suites/smp_guest` | 2 VM 2 vCPU（静默/压测/CPU0 共驻）、2 VM 3 vCPU 并发；单 VM 2-vCPU SMP | ✅ 实测通过 | ✅ 2-vCPU SMP 实测通过 |
 | **D7** | 竞品横向对比 | `scripts/xen_runner.py` | Native vs ZVisor vs **Xen 4.20.4 ARM64 Dom0less**（CoreMark / Thread-Metric / `kernel_latency` / `vmexit`） | ✅ 实测通过 | 规划中（Linux/Xen 阶段） |
+| **D8** | 对标 ZVM 官网专项（IPC / 生命周期 / 中断 WCET / 体积） | `suites/ivshmem_ipc`<br>`suites/lifecycle_boot`<br>`suites/irq_latency`<br>`scripts/footprint.py` | 双 VM `ivshmem-flat` 门铃 & 共享内存 RTT/吞吐；10 轮冷/热启动生命周期；500 样本硬实时 ISR WCET；ELF ROM/RAM 体积增量 | ✅ 实测通过 | ✅ 镜像已编通（待串口上板复测） |
 
 ## 2. 实验公平性与环境隔离规范
 

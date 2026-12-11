@@ -81,3 +81,18 @@
 | `smp.mem_copy_2vcpu` | MiB/s | `13,019.07` | `12,340.76` | **`-5.21%`** | **1.94×** |
 | `smp.spinlock_2cpu` | ops/s | `2.864M` | `2.810M` | **`-1.89%`** | 硬件缓存一致性原子锁 |
 | `smp.cross_cpu_ipi_pingpong` | ops/s | `488.00k` (`2.05 µs/IPI`) | `11.75k` (`85.1 µs/IPI`) | **`-97.59%`** | 暴露跨 vCPU `ICC_SGI1R_EL1` 陷入 + 物理 IPI + vGIC LR 注入路径 |
+
+---
+
+## 5. D8. Rock 5B 静态 ROM / RAM 体积开销（[footprint.csv](footprint.csv)，已扣除嵌入式 Guest 载荷）
+
+| 配置 | Host ROM (不含 Guest, B) | 相对 EL1 ROM 增量 | Host RAM (B) | 说明 |
+| :--- | :---: | :---: | :---: | :--- |
+| `native_el1_0vm` | `98,482` | `0` | `533,183` | 原版 Zephyr `rock_5b/rk3588/smp` EL1 基线 |
+| `native_el2_0vm` | `98,538` | **`+56 B`** | `533,119` (`-64 B`) | 开启 EL2 几乎零体积开销 |
+| `zvisor_host_0vm` | `128,460` | **`+29,978 B` (+29.3 KiB)** | `634,239` | 引入完整 ZVisor 核心仅增 ~29.3 KiB ROM |
+| `zvisor_host_1vm_1vcpu` | `120,754` | `+22,272 B` | `473,347` | 单 VM 1 vCPU Host 基线 |
+| `zvisor_host_1vm_2vcpu_smp` | `120,560` | `+22,078 B` | `485,665` | **每增加 1 vCPU 仅增 `+12.0 KiB` RAM** |
+| `zvisor_host_2vm_2vcpu_ipc` | `121,623` | `+23,141 B` | `513,377` | 双 VM + `ivshmem-flat` 仅增 `+39.1 KiB` RAM |
+
+> 注：`ivshmem_ipc`、`lifecycle_boot` 与 `irq_latency` 的 Rock 5B 真机镜像已在 `devstation1` 编译通过（`r5b_ivshmem_ipc` / `r5b_lifecycle_boot` / `r5b_irq_bare` / `r5b_irq_guest`），待 `/dev/ttyACM0` 串口就绪即可直接下发实测。

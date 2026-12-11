@@ -1,0 +1,4 @@
+metric,bare_p50_ns,bare_p99_ns,bare_max_wcet_ns,guest_p50_ns,guest_p99_ns,guest_max_wcet_ns,p50_overhead_ns
+irq.vtimer_e2e_wakeup,17392.0,21424.0,43536.0,286176.0,368080.0,407952.0,+268784.0
+irq.vtimer_isr_latency,0.0,5120.0,22112.0,3520.0,74528.0,102432.0,+3520.0
+irq.vtimer_isr_to_thread,17248.0,18208.0,21424.0,280752.0,305872.0,340688.0,+263504.0

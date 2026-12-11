@@ -24,6 +24,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as bench
+import footprint as fp_mod
 import rock5b_runner as r5b
 import xen_runner as xen
 
@@ -37,6 +38,10 @@ ALL_QEMU_SUITES = (
     "mem_io",
     "multi_vm",
     "smp_guest",
+    "ivshmem_ipc",
+    "lifecycle_boot",
+    "irq_latency",
+    "footprint",
     "xen",
 )
 
@@ -48,6 +53,10 @@ ALL_ROCK5B_SUITES = (
     "vmexit",
     "mem_io",
     "smp_guest",
+    "ivshmem_ipc",
+    "lifecycle_boot",
+    "irq_latency",
+    "footprint",
 )
 
 
@@ -673,6 +682,164 @@ def run_qemu_smp_guest(ctx: bench.RemoteContext, out_dir: Path, repeats: int) ->
     return {"metrics": summary, "rows": rows}
 
 
+def run_qemu_ivshmem_ipc(ctx: bench.RemoteContext, out_dir: Path, repeats: int) -> dict[str, Any]:
+    print("[D8 ivshmem_ipc] Running 2-VM inter-VM shared-memory & virtual SPI doorbell IPC...", flush=True)
+    bdir = ctx.west_build(
+        "qemu_ivshmem_ipc",
+        "suites/ivshmem_ipc",
+        "qemu_cortex_a53",
+        sysbuild=True,
+    )
+    lat_runs, thr_runs = [], []
+    for _ in range(repeats):
+        txt = ctx.run_qemu(
+            kernel_elf=f"{bdir}/ivshmem_ipc/zephyr/zephyr.elf",
+            smp=3,
+            done_markers=(bench.ZVISOR_COMPLETE,),
+            timeout=120,
+        )
+        lat_runs.append(bench.parse_latency_records(txt, "IPC_L", "IVSHMEM_IPC BENCHMARK COMPLETE")["metrics"])
+        thr_runs.append(bench.parse_rate_records(txt, "IPC_T", "IVSHMEM_IPC BENCHMARK COMPLETE")["metrics"])
+
+    rows = []
+    for k in sorted(lat_runs[0].keys()):
+        p50 = statistics.median(r[k]["p50_ns"] for r in lat_runs)
+        mean = statistics.median(r[k]["mean_ns"] for r in lat_runs)
+        p99 = statistics.median(r[k]["p99_ns"] for r in lat_runs)
+        mx = statistics.median(r[k]["max_ns"] for r in lat_runs)
+        rows.append(
+            {
+                "metric": k,
+                "kind": "latency",
+                "unit": "ns",
+                "p50_or_value": f"{p50:.1f}",
+                "mean": f"{mean:.1f}",
+                "p99": f"{p99:.1f}",
+                "max": f"{mx:.1f}",
+                "one_way_p50_ns": f"{p50 / 2.0:.1f}",
+            }
+        )
+    for k in sorted(thr_runs[0].keys()):
+        val = statistics.median(r[k]["value"] for r in thr_runs)
+        rows.append(
+            {
+                "metric": k,
+                "kind": "throughput",
+                "unit": thr_runs[0][k]["unit"],
+                "p50_or_value": f"{val:.2f}",
+                "mean": "-",
+                "p99": "-",
+                "max": "-",
+                "one_way_p50_ns": "-",
+            }
+        )
+    bench.write_csv(out_dir / "ivshmem_ipc.csv", list(rows[0].keys()), rows)
+    return {"rows": rows}
+
+
+def run_qemu_lifecycle_boot(ctx: bench.RemoteContext, out_dir: Path, repeats: int) -> dict[str, Any]:
+    print("[D8 lifecycle_boot] Running VM create/start/cold-boot/stop/reset/warm-reboot/destroy...", flush=True)
+    bdir = ctx.west_build(
+        "qemu_lifecycle_boot",
+        "suites/lifecycle_boot",
+        "qemu_cortex_a53",
+        sysbuild=True,
+    )
+    runs = [
+        bench.parse_latency_records(
+            ctx.run_qemu(
+                kernel_elf=f"{bdir}/lifecycle_boot/zephyr/zephyr.elf",
+                smp=2,
+                done_markers=(bench.ZVISOR_COMPLETE,),
+                timeout=120,
+            ),
+            "L",
+            "LIFECYCLE_BOOT BENCHMARK COMPLETE",
+        )["metrics"]
+        for _ in range(repeats)
+    ]
+    rows = []
+    for k in sorted(runs[0].keys()):
+        mn = statistics.median(r[k]["min_ns"] for r in runs) / 1000.0
+        p50 = statistics.median(r[k]["p50_ns"] for r in runs) / 1000.0
+        mean = statistics.median(r[k]["mean_ns"] for r in runs) / 1000.0
+        p99 = statistics.median(r[k]["p99_ns"] for r in runs) / 1000.0
+        mx = statistics.median(r[k]["max_ns"] for r in runs) / 1000.0
+        rows.append(
+            {
+                "metric": k,
+                "min_us": f"{mn:.2f}",
+                "p50_us": f"{p50:.2f}",
+                "mean_us": f"{mean:.2f}",
+                "p99_us": f"{p99:.2f}",
+                "max_us": f"{mx:.2f}",
+            }
+        )
+    bench.write_csv(out_dir / "lifecycle_boot.csv", list(rows[0].keys()), rows)
+    return {"rows": rows}
+
+
+def run_qemu_irq_latency(ctx: bench.RemoteContext, out_dir: Path, repeats: int) -> dict[str, Any]:
+    print("[D8 irq_latency] Running hard-RT timer ISR entry & WCET benchmark (Bare vs ZVisor)...", flush=True)
+    shim = ctx.build_bare_boot_shim(target_cpu=1, entry_addr=0x47000000)
+    bare_dir = ctx.west_build(
+        "qemu_irq_bare",
+        "suites/irq_latency/payload",
+        "qemu_cortex_a53",
+        cmake_args=["-DDTC_OVERLAY_FILE=/ws/zvisor-benchmark/common/bare.overlay"],
+    )
+    guest_dir = ctx.west_build(
+        "qemu_irq_guest",
+        "suites/irq_latency",
+        "qemu_cortex_a53",
+        sysbuild=True,
+    )
+    bare_runs, guest_runs = _alternating_pairs(
+        repeats,
+        lambda _: bench.parse_latency_records(
+            ctx.run_qemu(
+                kernel_elf=shim,
+                loader_bin=f"{bare_dir}/zephyr/zephyr.bin",
+                done_markers=("IRQ_LATENCY BENCHMARK COMPLETE",),
+                timeout=120,
+            ),
+            "IRQ",
+            "IRQ_LATENCY BENCHMARK COMPLETE",
+        )["metrics"],
+        lambda _: bench.parse_latency_records(
+            ctx.run_qemu(
+                kernel_elf=f"{guest_dir}/irq_latency/zephyr/zephyr.elf",
+                done_markers=(bench.ZVISOR_COMPLETE,),
+                timeout=120,
+            ),
+            "IRQ",
+            "IRQ_LATENCY BENCHMARK COMPLETE",
+        )["metrics"],
+    )
+    rows = []
+    for k in sorted(bare_runs[0].keys()):
+        b_p50 = statistics.median(r[k]["p50_ns"] for r in bare_runs)
+        b_p99 = statistics.median(r[k]["p99_ns"] for r in bare_runs)
+        b_max = statistics.median(r[k]["max_ns"] for r in bare_runs)
+        g_p50 = statistics.median(r[k]["p50_ns"] for r in guest_runs)
+        g_p99 = statistics.median(r[k]["p99_ns"] for r in guest_runs)
+        g_max = statistics.median(r[k]["max_ns"] for r in guest_runs)
+        rows.append(
+            {
+                "metric": k,
+                "bare_p50_ns": f"{b_p50:.1f}",
+                "bare_p99_ns": f"{b_p99:.1f}",
+                "bare_max_wcet_ns": f"{b_max:.1f}",
+                "guest_p50_ns": f"{g_p50:.1f}",
+                "guest_p99_ns": f"{g_p99:.1f}",
+                "guest_max_wcet_ns": f"{g_max:.1f}",
+                "p50_overhead_ns": f"{(g_p50 - b_p50):+.1f}",
+            }
+        )
+    bench.write_csv(out_dir / "irq_latency.csv", list(rows[0].keys()), rows)
+    return {"rows": rows}
+
+
 def _load_prior_csv(out_dir: Path) -> dict[str, Any]:
     import csv as _csv
 
@@ -1096,6 +1263,118 @@ def run_rock5b_suites(ctx: bench.RemoteContext, suites: list[str], out_dir: Path
             bench.write_csv(out_dir / "smp_guest.csv", list(rows[0].keys()), rows)
             results["smp_guest"] = {"rows": rows}
 
+        elif s == "ivshmem_ipc":
+            g_dir = ctx.west_build(
+                "r5b_ivshmem_ipc",
+                "suites/ivshmem_ipc",
+                board,
+                sysbuild=True,
+                cmake_args=[
+                    f"-Divshmem_ipc_EXTRA_CONF_FILE={host_conf}",
+                    f"-Dipc_initiator_CONFIG_COMPILER_OPT={a55_opt}",
+                    f"-Dipc_responder_CONFIG_COMPILER_OPT={a55_opt}",
+                ],
+            )
+            r = _run_rock5b_artifact(ctx, f"{g_dir}/ivshmem_ipc/zephyr/zephyr.bin", cache, tag="ivshmem_ipc", load_addr=0x10000000, port=port)
+            lat = bench.parse_latency_records(r.log, "IPC_L", "IVSHMEM_IPC BENCHMARK COMPLETE")["metrics"]
+            thr = bench.parse_rate_records(r.log, "IPC_T", "IVSHMEM_IPC BENCHMARK COMPLETE")["metrics"]
+            rows = []
+            for k in sorted(lat):
+                rows.append({
+                    "metric": k,
+                    "kind": "latency",
+                    "unit": "ns",
+                    "p50_or_value": f"{lat[k]['p50_ns']:.1f}",
+                    "mean": f"{lat[k]['mean_ns']:.1f}",
+                    "p99": f"{lat[k]['p99_ns']:.1f}",
+                    "max": f"{lat[k]['max_ns']:.1f}",
+                    "one_way_p50_ns": f"{lat[k]['p50_ns'] / 2.0:.1f}",
+                })
+            for k in sorted(thr):
+                rows.append({
+                    "metric": k,
+                    "kind": "throughput",
+                    "unit": thr[k]["unit"],
+                    "p50_or_value": f"{thr[k]['value']:.2f}",
+                    "mean": "-",
+                    "p99": "-",
+                    "max": "-",
+                    "one_way_p50_ns": "-",
+                })
+            bench.write_csv(out_dir / "ivshmem_ipc.csv", list(rows[0].keys()), rows)
+            results["ivshmem_ipc"] = {"rows": rows}
+
+        elif s == "lifecycle_boot":
+            g_dir = ctx.west_build(
+                "r5b_lifecycle_boot",
+                "suites/lifecycle_boot",
+                board,
+                sysbuild=True,
+                cmake_args=[
+                    f"-Dlifecycle_boot_EXTRA_CONF_FILE={host_conf}",
+                    f"-Dboot_guest_CONFIG_COMPILER_OPT={a55_opt}",
+                ],
+            )
+            r = _run_rock5b_artifact(ctx, f"{g_dir}/lifecycle_boot/zephyr/zephyr.bin", cache, tag="lifecycle_boot", load_addr=0x10000000, port=port)
+            m = bench.parse_latency_records(r.log, "L", "LIFECYCLE_BOOT BENCHMARK COMPLETE")["metrics"]
+            rows = []
+            for k in sorted(m):
+                rows.append({
+                    "metric": k,
+                    "min_us": f"{m[k]['min_ns'] / 1000.0:.2f}",
+                    "p50_us": f"{m[k]['p50_ns'] / 1000.0:.2f}",
+                    "mean_us": f"{m[k]['mean_ns'] / 1000.0:.2f}",
+                    "p99_us": f"{m[k]['p99_ns'] / 1000.0:.2f}",
+                    "max_us": f"{m[k]['max_ns'] / 1000.0:.2f}",
+                })
+            bench.write_csv(out_dir / "lifecycle_boot.csv", list(rows[0].keys()), rows)
+            results["lifecycle_boot"] = {"rows": rows}
+
+        elif s == "irq_latency":
+            b_dir = ctx.west_build(
+                "r5b_irq_bare",
+                "suites/irq_latency/payload",
+                board,
+                cmake_args=[
+                    f"-DEXTRA_CONF_FILE={ramlog_conf}",
+                    f"-DDTC_OVERLAY_FILE={bare_overlay}",
+                    "-DCONFIG_SMP=n",
+                    "-DCONFIG_MP_MAX_NUM_CPUS=1",
+                ],
+            )
+            g_dir = ctx.west_build(
+                "r5b_irq_guest",
+                "suites/irq_latency",
+                board,
+                sysbuild=True,
+                cmake_args=[
+                    f"-Dirq_latency_EXTRA_CONF_FILE={host_conf}",
+                    f"-Dirq_guest_CONFIG_COMPILER_OPT={a55_opt}",
+                ],
+            )
+            b_res = _run_rock5b_artifact(ctx, f"{b_dir}/zephyr/zephyr.bin", cache, tag="irq_bare", load_addr=0x17000000, port=port)
+            g_res = _run_rock5b_artifact(ctx, f"{g_dir}/irq_latency/zephyr/zephyr.bin", cache, tag="irq_guest", load_addr=0x10000000, port=port)
+            bm = bench.parse_latency_records(b_res.log, "IRQ", "IRQ_LATENCY BENCHMARK COMPLETE")["metrics"]
+            gm = bench.parse_latency_records(g_res.log, "IRQ", "IRQ_LATENCY BENCHMARK COMPLETE")["metrics"]
+            rows = []
+            for k in sorted(bm):
+                rows.append({
+                    "metric": k,
+                    "bare_p50_ns": f"{bm[k]['p50_ns']:.1f}",
+                    "bare_p99_ns": f"{bm[k]['p99_ns']:.1f}",
+                    "bare_max_wcet_ns": f"{bm[k]['max_ns']:.1f}",
+                    "guest_p50_ns": f"{gm[k]['p50_ns']:.1f}",
+                    "guest_p99_ns": f"{gm[k]['p99_ns']:.1f}",
+                    "guest_max_wcet_ns": f"{gm[k]['max_ns']:.1f}",
+                    "p50_overhead_ns": f"{(gm[k]['p50_ns'] - bm[k]['p50_ns']):+.1f}",
+                })
+            bench.write_csv(out_dir / "irq_latency.csv", list(rows[0].keys()), rows)
+            results["irq_latency"] = {"rows": rows}
+
+        elif s == "footprint":
+            rows = fp_mod.collect_footprint(ctx, "rock5b", out_dir)
+            results["footprint"] = {"rows": rows}
+
     return results
 
 
@@ -1137,6 +1416,10 @@ def main() -> int:
             "mem_io": lambda: run_qemu_mem_io(ctx, out_dir, args.runs),
             "multi_vm": lambda: run_qemu_multi_vm(ctx, out_dir, args.runs),
             "smp_guest": lambda: run_qemu_smp_guest(ctx, out_dir, args.runs),
+            "ivshmem_ipc": lambda: run_qemu_ivshmem_ipc(ctx, out_dir, args.runs),
+            "lifecycle_boot": lambda: run_qemu_lifecycle_boot(ctx, out_dir, args.runs),
+            "irq_latency": lambda: run_qemu_irq_latency(ctx, out_dir, args.runs),
+            "footprint": lambda: {"rows": fp_mod.collect_footprint(ctx, "qemu", out_dir)},
             "xen": lambda: run_qemu_xen(ctx, out_dir, args.runs, all_res["suites"]),
         }
         for s in selected:

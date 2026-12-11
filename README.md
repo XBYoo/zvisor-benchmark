@@ -37,10 +37,14 @@ zvisor-benchmark/
 │   ├── vmexit/                # D4: HVC / sysreg / GICD & ivshmem 模拟 vs PL031 直通 / vTimer
 │   ├── mem_io/                # D5: STREAM 32K/256K/2M / 4M TLB 指针追踪 / 分配器 / MMIO I/O
 │   ├── multi_vm/              # D6: 2 VM 2 vCPU（静默/压测/CPU0共驻）+ 2 VM 3 vCPU 并发
-│   └── smp_guest/             # D6: 单 VM 2-vCPU SMP（跨核 IPI、自旋锁、1→2核扩展性）
+│   ├── smp_guest/             # D6: 单 VM 2-vCPU SMP（跨核 IPI、自旋锁、1→2核扩展性）
+│   ├── ivshmem_ipc/           # D8: 双 VM ivshmem-flat 共享内存轮询/门铃中断 RTT 与拷贝吞吐
+│   ├── lifecycle_boot/        # D8: VM 冷启动/热重启与 create/start/stop/reset/destroy 延迟
+│   └── irq_latency/           # D8: 硬实时定时器 ISR 入口延迟、ISR→线程唤醒与 WCET
 ├── scripts/                   # 自动化执行引擎与单元测试
 │   ├── common.py              # 远端同步/编译/绑核/主机审计/Kconfig 对齐/解析器
 │   ├── run_bench.py           # 统一 CLI（--target qemu | rock5b）
+│   ├── footprint.py           # D8: Native vs ZVisor Host 静态 ROM/RAM 体积采集
 │   ├── xen_runner.py          # D7: Xen 4.20.4 ARM64 Dom0less 横向对比引擎
 │   ├── rock5b_runner.py       # 纯 Python YMODEM + U-Boot CDC ACM + RAMLOG 真机引擎
 │   └── tests/                 # 解析器、Kconfig 对齐与 uImage 生成单元测试

@@ -17,6 +17,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import common as bench
+import footprint as fp_mod
 import rock5b_runner as r5b
 import xen_runner as xen
 
@@ -96,6 +97,30 @@ MEM_IO BENCHMARK COMPLETE
         # Verify header CRC
         hdr_zero = img[:4] + b"\x00\x00\x00\x00" + img[8:64]
         self.assertEqual(hcrc, zlib.crc32(hdr_zero) & 0xFFFFFFFF)
+
+    def test_parse_latency_records_lifecycle_and_irq(self):
+        sample = """
+B,1,24000000,0,2,10,0,2
+L,lifecycle.cold_boot_to_main,10,12000,24000,24500.00,36000,48000
+LIFECYCLE_BOOT BENCHMARK COMPLETE
+"""
+        res = bench.parse_latency_records(sample, "L", "LIFECYCLE_BOOT BENCHMARK COMPLETE")
+        self.assertAlmostEqual(res["metrics"]["lifecycle.cold_boot_to_main"]["p50_ns"], 1_000_000.0)
+
+    def test_parse_readelf_sections(self):
+        sample = """
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 1] text              PROGBITS        0000000010000000 001000 010000 00  AX  0   0 2048
+  [ 2] rodata            PROGBITS        0000000010010000 011000 008000 00   A  0   0 8
+  [ 3] bss               NOBITS          0000000010018000 019000 020000 00  WA  0   0 4096
+  [ 4] .debug_info       PROGBITS        0000000000000000 019000 050000 00      0   0 1
+"""
+        sec = fp_mod.parse_readelf_sections(sample)
+        self.assertEqual(sec["text"], 0x10000)
+        self.assertEqual(sec["rodata"], 0x8000)
+        self.assertEqual(sec["rom_total"], 0x18000)
+        self.assertEqual(sec["ram_total"], 0x20000)
 
 
 if __name__ == "__main__":
