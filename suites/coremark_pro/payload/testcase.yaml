@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  tags:
+    - benchmark
+    - zvisor_bench
+    - fp
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "CMPRO_PHASE,PERF"
+      - "workloads/sec="
+      - "COREMARK_PRO BENCHMARK COMPLETE"
+  platform_allow:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+    - rock_5b_plus/rk3588/smp
+  integration_platforms:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+  timeout: 180
+
+tests:
+  zvisor_bench.coremark_pro.linear_alg:
+    extra_configs:
+      - CONFIG_ZVISOR_CMPRO_LINEAR_ALG=y
+  zvisor_bench.coremark_pro.loops:
+    extra_configs:
+      - CONFIG_ZVISOR_CMPRO_LOOPS=y
+  zvisor_bench.coremark_pro.nnet:
+    extra_configs:
+      - CONFIG_ZVISOR_CMPRO_NNET=y
+  zvisor_bench.coremark_pro.radix2:
+    extra_configs:
+      - CONFIG_ZVISOR_CMPRO_RADIX2=y

@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/delete-node/ &uart0;
+/delete-node/ &uartclk;
+
+&{/chosen} {
+	/delete-property/ zephyr,console;
+	/delete-property/ zephyr,shell-uart;
+};
+
+/ {
+	aliases {
+		bench-shm = &guest_bench_shm;
+	};
+
+	guest_bench_shm: memory@50000000 {
+		compatible = "mmio-sram";
+		reg = <0x0 0x50000000 0x0 0x00010000>;
+		device_type = "memory";
+	};
+};

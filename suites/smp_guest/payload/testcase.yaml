@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  tags:
+    - benchmark
+    - zvisor_bench
+    - smp
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "^B,1,"
+      - "^SMP,smp\\.alu_2vcpu,"
+      - "SMP_GUEST BENCHMARK COMPLETE"
+  platform_allow:
+    - qemu_cortex_a53/qemu_cortex_a53/smp_el2
+    - rock_5b_plus/rk3588/smp
+  integration_platforms:
+    - qemu_cortex_a53/qemu_cortex_a53/smp_el2
+  timeout: 180
+
+tests:
+  zvisor_bench.smp_guest: {}

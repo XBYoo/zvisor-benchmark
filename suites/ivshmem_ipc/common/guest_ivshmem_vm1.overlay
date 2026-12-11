@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+#include <zephyr/dt-bindings/interrupt-controller/arm-gic.h>
+
+/delete-node/ &uart0;
+/delete-node/ &uartclk;
+
+&{/chosen} {
+	/delete-property/ zephyr,console;
+	/delete-property/ zephyr,shell-uart;
+};
+
+/ {
+	ivshmem@a000000 {
+		compatible = "qemu,ivshmem-flat";
+		reg = <0x0 0x0a000000 0x0 0x00001000>,
+		      <0x0 0x50100000 0x0 0x00010000>;
+		reg-names = "mmr", "shmem";
+		interrupt-parent = <&gic>;
+		interrupts = <GIC_SPI 16 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
+	};
+};

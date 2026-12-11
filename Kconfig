@@ -33,16 +33,6 @@ config ZVISOR_BENCH_HOST
 	  and flushes captured output once to the Host console.
 
 config ZVISOR_BENCH_ENABLE_EL2_SUPPORT
-	bool "Out-of-tree board enablement for ARM64 EL2 kernel support (e.g. RK3588 ROCK 5B)"
-	default n
-	select ARM64_KERNEL_EL2_SUPPORTED
-	help
-	  Allows building upstream ZVisor (devel-2026-11-29) on physical ARM64
-	  boards (such as Radxa ROCK 5B / RK3588) whose upstream board Kconfig
-	  does not yet select ARM64_KERNEL_EL2_SUPPORTED, with zero modification
-	  to the ZVisor repository.
-
-config ZVISOR_BENCH_ENABLE_EL2_SUPPORT
 	bool "Enable ARM64_KERNEL_EL2_SUPPORTED from external benchmark module"
 	default n
 	select ARM64_KERNEL_EL2_SUPPORTED

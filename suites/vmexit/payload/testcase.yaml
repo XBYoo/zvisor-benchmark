@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+
+common:
+  tags:
+    - benchmark
+    - zvisor_bench
+    - vmexit
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "^B,1,"
+      - "^V,mmio\\.gicd_typer_read,"
+      - "VMEXIT BENCHMARK COMPLETE"
+  platform_allow:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+    - rock_5b_plus/rk3588/smp
+  integration_platforms:
+    - qemu_cortex_a53/qemu_cortex_a53/el2
+  timeout: 120
+
+tests:
+  zvisor_bench.vmexit:
+    extra_configs:
+      - CONFIG_ZVISOR_VMEXIT_GUEST_MODE=n
+      - CONFIG_ZVISOR_VMEXIT_SAMPLES=500

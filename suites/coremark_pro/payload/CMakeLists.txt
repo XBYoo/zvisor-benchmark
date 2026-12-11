@@ -3,7 +3,10 @@
 
 cmake_minimum_required(VERSION 3.20.0)
 get_filename_component(ZVISOR_BENCH_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
-list(APPEND ZEPHYR_EXTRA_MODULES "${ZVISOR_BENCH_ROOT}")
+list(FIND ZEPHYR_EXTRA_MODULES "${ZVISOR_BENCH_ROOT}" _zvisor_bench_idx)
+if(_zvisor_bench_idx EQUAL -1)
+  list(APPEND ZEPHYR_EXTRA_MODULES "${ZVISOR_BENCH_ROOT}")
+endif()
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(coremark_pro_guest)
 
@@ -12,6 +15,17 @@ if(NOT COREMARK_PRO_SOURCE_DIR)
     set(COREMARK_PRO_SOURCE_DIR "$ENV{COREMARK_PRO_SOURCE_DIR}")
   elseif(NOT "${CONFIG_ZVISOR_COREMARK_PRO_SOURCE_DIR}" STREQUAL "")
     set(COREMARK_PRO_SOURCE_DIR "${CONFIG_ZVISOR_COREMARK_PRO_SOURCE_DIR}")
+  else()
+    foreach(_cmpro_cand
+      "${ZVISOR_BENCH_ROOT}/../coremark-pro"
+      "${ZEPHYR_BASE}/../modules/benchmark/coremark-pro"
+      "${ZEPHYR_BASE}/../coremark-pro"
+    )
+      if(EXISTS "${_cmpro_cand}/mith/src/mith_lib.c")
+        get_filename_component(COREMARK_PRO_SOURCE_DIR "${_cmpro_cand}" ABSOLUTE)
+        break()
+      endif()
+    endforeach()
   endif()
 endif()
 

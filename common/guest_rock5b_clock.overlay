@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+&{/cpus} {
+	timebase-frequency = <24000000>;
+};
+
+&{/cpus/cpu@0} {
+	timebase-frequency = <24000000>;
+};
