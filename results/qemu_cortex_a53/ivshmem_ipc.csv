@@ -1,0 +1,7 @@
+metric,kind,unit,p50_or_value,mean,p99,max,one_way_p50_ns
+ipc.doorbell_rtt,latency,ns,1234160.0,1245243.8,1624464.0,1999216.0,617080.0
+ipc.shm_poll_rtt,latency,ns,480.0,501.1,560.0,640.0,240.0
+ipc.copy_16k,throughput,MiB/s,12.27,-,-,-,-
+ipc.copy_1k,throughput,MiB/s,0.78,-,-,-,-
+ipc.copy_4k,throughput,MiB/s,3.08,-,-,-,-
+ipc.copy_64b,throughput,MiB/s,0.05,-,-,-,-

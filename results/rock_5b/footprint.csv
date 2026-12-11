@@ -1,0 +1,7 @@
+config,text_bytes,rodata_bytes,embedded_guest_bytes,host_rom_excl_guest_bytes,host_ram_bytes,bss_bytes,noinit_bytes,rom_delta_vs_el1_bytes,ram_delta_vs_el1_bytes
+native_el1_0vm,77824,9002,0,98482,533183,413811,112744,0,0
+native_el2_0vm,77824,9058,0,98538,533119,413811,112744,56,-64
+zvisor_host_0vm,106496,10100,0,128460,634239,470195,159848,29978,101056
+zvisor_host_1vm_1vcpu,106496,50626,45136,120754,473347,425659,43008,22272,-59836
+zvisor_host_1vm_2vcpu_smp,106496,58816,53520,120560,485665,424401,55296,22078,-47518
+zvisor_host_2vm_2vcpu_ipc,106496,84335,77992,121623,513377,453777,55296,23141,-19806

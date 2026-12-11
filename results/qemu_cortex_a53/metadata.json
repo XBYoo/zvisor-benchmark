@@ -1,18 +1,18 @@
 {
-  "timestamp_utc": "2026-12-08T03:03:49.208614+00:00",
+  "timestamp_utc": "2026-12-11T08:19:49.972833+00:00",
   "target": "qemu_cortex_a53",
   "host_audit": {
     "picked_cpus": [
       24,
       25,
       26,
-      27
+      28
     ],
     "picked_util_pct": {
       "24": 0.0,
       "25": 0.0,
       "26": 0.0,
-      "27": 0.0
+      "28": 0.0
     },
     "socket": 1,
     "total_logical_cpus": 96,
@@ -20,700 +20,263 @@
       "performance"
     ],
     "loadavg": [
-      "2.09",
-      "3.44",
-      "4.31"
+      "1.05",
+      "0.79",
+      "0.83"
     ]
   },
   "suites": {
-    "xen": {
-      "xen": {
-        "coremark": {
-          "scores": [
-            2538.062305165647,
-            2536.0784069636065,
-            2538.9150821272815
-          ],
-          "median": 2538.062305165647
-        },
-        "thread_metric": {
-          "basic": {
-            "label": "Basic Processing",
-            "median": 402300.5,
-            "runs": [
-              409396.5,
-              401050.5,
-              402300.5
-            ]
-          },
-          "cooperative": {
-            "label": "Cooperative Scheduling",
-            "median": 2165315.0,
-            "runs": [
-              2139985.5,
-              2168672.5,
-              2165315.0
-            ]
-          },
-          "preemptive": {
-            "label": "Preemptive Scheduling",
-            "median": 1334280.5,
-            "runs": [
-              1336516.0,
-              1318146.5,
-              1334280.5
-            ]
-          },
-          "interrupt": {
-            "label": "Interrupt Processing",
-            "median": 529125.0,
-            "runs": [
-              529125.0,
-              529999.5,
-              528909.5
-            ]
-          },
-          "interrupt_preemption": {
-            "label": "Interrupt Preemption",
-            "median": 403836.5,
-            "runs": [
-              403739.0,
-              406412.5,
-              403836.5
-            ]
-          },
-          "message": {
-            "label": "Message Processing",
-            "median": 2279420.0,
-            "runs": [
-              2279420.0,
-              2262942.5,
-              2284691.0
-            ]
-          },
-          "synchronization": {
-            "label": "Synchronization Processing",
-            "median": 2635601.5,
-            "runs": [
-              2613327.5,
-              2635601.5,
-              2668206.5
-            ]
-          },
-          "memory_allocation": {
-            "label": "Memory Allocation",
-            "median": 2544219.0,
-            "runs": [
-              2492302.0,
-              2548898.5,
-              2544219.0
-            ]
-          }
-        },
-        "kernel_latency": {
-          "condvar.signal_wake_switch": {
-            "p50_ns": 3298.224,
-            "mean_ns": 3409.088,
-            "p99_ns": 3362.224
-          },
-          "events.post": {
-            "p50_ns": 1143.328,
-            "mean_ns": 1208.512,
-            "p99_ns": 1160.768
-          },
-          "events.wait_satisfied": {
-            "p50_ns": 599.328,
-            "mean_ns": 622.288,
-            "p99_ns": 615.328
-          },
-          "events.post_wake_switch": {
-            "p50_ns": 3319.76,
-            "mean_ns": 3409.008,
-            "p99_ns": 3399.76
-          },
-          "fifo.alloc_put": {
-            "p50_ns": 1640.768,
-            "mean_ns": 1685.008,
-            "p99_ns": 1688.768
-          },
-          "fifo.get": {
-            "p50_ns": 493.488,
-            "mean_ns": 575.168,
-            "p99_ns": 519.328
-          },
-          "fifo.get_after_alloc_put": {
-            "p50_ns": 1565.488,
-            "mean_ns": 1607.872,
-            "p99_ns": 1608.768
-          },
-          "fifo.put": {
-            "p50_ns": 519.328,
-            "mean_ns": 582.16,
-            "p99_ns": 535.328
-          },
-          "fifo.put_wake_switch": {
-            "p50_ns": 2823.76,
-            "mean_ns": 2884.608,
-            "p99_ns": 2898.224
-          },
-          "heap.free": {
-            "p50_ns": 1053.488,
-            "mean_ns": 1112.592,
-            "p99_ns": 1096.768
-          },
-          "heap.malloc": {
-            "p50_ns": 1016.768,
-            "mean_ns": 1051.04,
-            "p99_ns": 1048.768
-          },
-          "lifo.get": {
-            "p50_ns": 493.488,
-            "mean_ns": 523.744,
-            "p99_ns": 519.328
-          },
-          "lifo.put": {
-            "p50_ns": 519.328,
-            "mean_ns": 555.632,
-            "p99_ns": 541.488
-          },
-          "mutex.lock": {
-            "p50_ns": 519.328,
-            "mean_ns": 533.248,
-            "p99_ns": 535.328
-          },
-          "mutex.unlock": {
-            "p50_ns": 535.328,
-            "mean_ns": 560.784,
-            "p99_ns": 567.328
-          },
-          "semaphore.give": {
-            "p50_ns": 503.328,
-            "mean_ns": 520.256,
-            "p99_ns": 519.328
-          },
-          "semaphore.take": {
-            "p50_ns": 477.488,
-            "mean_ns": 496.928,
-            "p99_ns": 503.328
-          },
-          "semaphore.give_wake_switch": {
-            "p50_ns": 2594.224,
-            "mean_ns": 2645.344,
-            "p99_ns": 2642.224
-          },
-          "stack.pop": {
-            "p50_ns": 525.488,
-            "mean_ns": 561.12,
-            "p99_ns": 551.328
-          },
-          "stack.push": {
-            "p50_ns": 503.328,
-            "mean_ns": 577.408,
-            "p99_ns": 519.328
-          },
-          "thread.abort": {
-            "p50_ns": 1527.328,
-            "mean_ns": 1575.616,
-            "p99_ns": 1575.328
-          },
-          "thread.create": {
-            "p50_ns": 1015.328,
-            "mean_ns": 1088.88,
-            "p99_ns": 1048.768
-          },
-          "thread.resume": {
-            "p50_ns": 711.328,
-            "mean_ns": 746.0,
-            "p99_ns": 743.328
-          },
-          "thread.start": {
-            "p50_ns": 1351.328,
-            "mean_ns": 1445.504,
-            "p99_ns": 1415.328
-          },
-          "thread.suspend": {
-            "p50_ns": 823.328,
-            "mean_ns": 859.024,
-            "p99_ns": 871.328
-          },
-          "thread.yield_cooperative": {
-            "p50_ns": 1735.76,
-            "mean_ns": 1810.624,
-            "p99_ns": 1799.76
-          },
-          "thread.yield_preemptive": {
-            "p50_ns": 1639.76,
-            "mean_ns": 1717.504,
-            "p99_ns": 1703.76
-          },
-          "yield_queue.depth_16": {
-            "p50_ns": 1751.76,
-            "mean_ns": 1799.44,
-            "p99_ns": 1811.456
-          },
-          "yield_queue.depth_1": {
-            "p50_ns": 1495.76,
-            "mean_ns": 1535.408,
-            "p99_ns": 1538.224
-          },
-          "yield_queue.depth_4": {
-            "p50_ns": 1559.76,
-            "mean_ns": 1621.28,
-            "p99_ns": 1623.76
-          }
-        },
-        "vmexit": {
-          "timer.cntvct_pair": {
-            "p50_ns": 320.0,
-            "mean_ns": 345.12,
-            "p99_ns": 320.0
-          },
-          "hvc.psci_version": {
-            "p50_ns": 9120.0,
-            "mean_ns": 9386.72,
-            "p99_ns": 13248.0
-          },
-          "hvc.psci_migrate_type": {
-            "p50_ns": 9104.0,
-            "mean_ns": 9251.2,
-            "p99_ns": 12896.0
-          },
-          "sysreg.id_aa64pfr0_read": {
-            "p50_ns": 8944.0,
-            "mean_ns": 9032.0,
-            "p99_ns": 12320.0
-          },
-          "sysreg.icc_sre_read": {
-            "p50_ns": 320.0,
-            "mean_ns": 352.16,
-            "p99_ns": 336.0
-          },
-          "mmio.gicd_typer_read": {
-            "p50_ns": 10912.0,
-            "mean_ns": 11151.2,
-            "p99_ns": 15056.0
-          },
-          "irq.vtimer_1tick_overrun": {
-            "p50_ns": 3072.0,
-            "mean_ns": 29751.68,
-            "p99_ns": 1178736.0
-          }
-        }
-      },
+    "ivshmem_ipc": {
       "rows": [
         {
-          "suite": "coremark",
-          "metric": "iter_per_sec",
-          "unit": "iter/s",
-          "native": "2550.11",
-          "zvisor": "2511.12",
-          "xen_4_20": "2538.06",
-          "zvisor_vs_xen_pct": "-1.06"
+          "metric": "ipc.doorbell_rtt",
+          "kind": "latency",
+          "unit": "ns",
+          "p50_or_value": "1234160.0",
+          "mean": "1245243.8",
+          "p99": "1624464.0",
+          "max": "1999216.0",
+          "one_way_p50_ns": "617080.0"
         },
         {
-          "suite": "thread_metric",
-          "metric": "basic",
-          "unit": "ops/period",
-          "native": "413600.5",
-          "zvisor": "408098.0",
-          "xen_4_20": "402300.5",
-          "zvisor_vs_xen_pct": "+1.44"
+          "metric": "ipc.shm_poll_rtt",
+          "kind": "latency",
+          "unit": "ns",
+          "p50_or_value": "480.0",
+          "mean": "501.1",
+          "p99": "560.0",
+          "max": "640.0",
+          "one_way_p50_ns": "240.0"
         },
         {
-          "suite": "thread_metric",
-          "metric": "cooperative",
-          "unit": "ops/period",
-          "native": "2200024.5",
-          "zvisor": "2232628.5",
-          "xen_4_20": "2165315.0",
-          "zvisor_vs_xen_pct": "+3.11"
+          "metric": "ipc.copy_16k",
+          "kind": "throughput",
+          "unit": "MiB/s",
+          "p50_or_value": "12.27",
+          "mean": "-",
+          "p99": "-",
+          "max": "-",
+          "one_way_p50_ns": "-"
         },
         {
-          "suite": "thread_metric",
-          "metric": "preemptive",
-          "unit": "ops/period",
-          "native": "1332260.5",
-          "zvisor": "1334773.0",
-          "xen_4_20": "1334280.5",
-          "zvisor_vs_xen_pct": "+0.04"
+          "metric": "ipc.copy_1k",
+          "kind": "throughput",
+          "unit": "MiB/s",
+          "p50_or_value": "0.78",
+          "mean": "-",
+          "p99": "-",
+          "max": "-",
+          "one_way_p50_ns": "-"
         },
         {
-          "suite": "thread_metric",
-          "metric": "interrupt",
-          "unit": "ops/period",
-          "native": "538573.5",
-          "zvisor": "531993.5",
-          "xen_4_20": "529125.0",
-          "zvisor_vs_xen_pct": "+0.54"
+          "metric": "ipc.copy_4k",
+          "kind": "throughput",
+          "unit": "MiB/s",
+          "p50_or_value": "3.08",
+          "mean": "-",
+          "p99": "-",
+          "max": "-",
+          "one_way_p50_ns": "-"
         },
         {
-          "suite": "thread_metric",
-          "metric": "interrupt_preemption",
-          "unit": "ops/period",
-          "native": "406738.0",
-          "zvisor": "406705.5",
-          "xen_4_20": "403836.5",
-          "zvisor_vs_xen_pct": "+0.71"
+          "metric": "ipc.copy_64b",
+          "kind": "throughput",
+          "unit": "MiB/s",
+          "p50_or_value": "0.05",
+          "mean": "-",
+          "p99": "-",
+          "max": "-",
+          "one_way_p50_ns": "-"
+        }
+      ]
+    },
+    "lifecycle_boot": {
+      "rows": [
+        {
+          "metric": "lifecycle.cold_boot_to_main",
+          "min_us": "163301.25",
+          "p50_us": "192954.32",
+          "mean_us": "190053.22",
+          "p99_us": "193653.34",
+          "max_us": "193653.34"
         },
         {
-          "suite": "thread_metric",
-          "metric": "message",
-          "unit": "ops/period",
-          "native": "2023260.5",
-          "zvisor": "2291712.0",
-          "xen_4_20": "2279420.0",
-          "zvisor_vs_xen_pct": "+0.54"
+          "metric": "lifecycle.start_to_main",
+          "min_us": "111476.35",
+          "p50_us": "111854.26",
+          "mean_us": "113730.54",
+          "p99_us": "130596.24",
+          "max_us": "130596.24"
         },
         {
-          "suite": "thread_metric",
-          "metric": "synchronization",
-          "unit": "ops/period",
-          "native": "2699852.0",
-          "zvisor": "2669847.0",
-          "xen_4_20": "2635601.5",
-          "zvisor_vs_xen_pct": "+1.30"
+          "metric": "lifecycle.vm_create",
+          "min_us": "32616.82",
+          "p50_us": "81007.65",
+          "mean_us": "76209.47",
+          "p99_us": "81917.39",
+          "max_us": "81917.39"
         },
         {
-          "suite": "thread_metric",
-          "metric": "memory_allocation",
-          "unit": "ops/period",
-          "native": "2577323.0",
-          "zvisor": "2547104.0",
-          "xen_4_20": "2544219.0",
-          "zvisor_vs_xen_pct": "+0.11"
+          "metric": "lifecycle.vm_destroy",
+          "min_us": "910.67",
+          "p50_us": "935.42",
+          "mean_us": "1173.88",
+          "p99_us": "3300.56",
+          "max_us": "3300.56"
         },
         {
-          "suite": "vmexit",
-          "metric": "hvc.psci_migrate_type",
-          "unit": "p50_ns",
-          "native": "-",
-          "zvisor": "176848.0",
-          "xen_4_20": "9104.0",
-          "zvisor_vs_xen_pct": "+1842.53"
+          "metric": "lifecycle.vm_reset",
+          "min_us": "80367.57",
+          "p50_us": "80626.42",
+          "mean_us": "81318.46",
+          "p99_us": "85126.64",
+          "max_us": "85126.64"
         },
         {
-          "suite": "vmexit",
-          "metric": "hvc.psci_version",
-          "unit": "p50_ns",
-          "native": "-",
-          "zvisor": "177040.0",
-          "xen_4_20": "9120.0",
-          "zvisor_vs_xen_pct": "+1841.23"
+          "metric": "lifecycle.vm_start_api",
+          "min_us": "68.93",
+          "p50_us": "76.21",
+          "mean_us": "301.46",
+          "p99_us": "2337.18",
+          "max_us": "2337.18"
         },
         {
-          "suite": "vmexit",
-          "metric": "irq.vtimer_1tick_overrun",
-          "unit": "p50_ns",
-          "native": "1904.0",
-          "zvisor": "9997568.0",
-          "xen_4_20": "3072.0",
-          "zvisor_vs_xen_pct": "+325341.67"
+          "metric": "lifecycle.vm_stop",
+          "min_us": "11924.67",
+          "p50_us": "14546.37",
+          "mean_us": "14774.26",
+          "p99_us": "15535.87",
+          "max_us": "15535.87"
         },
         {
-          "suite": "vmexit",
-          "metric": "mmio.gicd_typer_read",
-          "unit": "p50_ns",
-          "native": "1040.0",
-          "zvisor": "206576.0",
-          "xen_4_20": "10912.0",
-          "zvisor_vs_xen_pct": "+1793.11"
+          "metric": "lifecycle.warm_reboot_to_main",
+          "min_us": "192124.40",
+          "p50_us": "192516.40",
+          "mean_us": "193630.59",
+          "p99_us": "197284.24",
+          "max_us": "197284.24"
+        }
+      ]
+    },
+    "irq_latency": {
+      "rows": [
+        {
+          "metric": "irq.vtimer_e2e_wakeup",
+          "bare_p50_ns": "17392.0",
+          "bare_p99_ns": "21424.0",
+          "bare_max_wcet_ns": "43536.0",
+          "guest_p50_ns": "286176.0",
+          "guest_p99_ns": "368080.0",
+          "guest_max_wcet_ns": "407952.0",
+          "p50_overhead_ns": "+268784.0"
         },
         {
-          "suite": "vmexit",
-          "metric": "sysreg.icc_sre_read",
-          "unit": "p50_ns",
-          "native": "320.0",
-          "zvisor": "320.0",
-          "xen_4_20": "320.0",
-          "zvisor_vs_xen_pct": "+0.00"
+          "metric": "irq.vtimer_isr_latency",
+          "bare_p50_ns": "0.0",
+          "bare_p99_ns": "5120.0",
+          "bare_max_wcet_ns": "22112.0",
+          "guest_p50_ns": "3520.0",
+          "guest_p99_ns": "74528.0",
+          "guest_max_wcet_ns": "102432.0",
+          "p50_overhead_ns": "+3520.0"
         },
         {
-          "suite": "vmexit",
-          "metric": "sysreg.id_aa64pfr0_read",
-          "unit": "p50_ns",
-          "native": "448.0",
-          "zvisor": "177232.0",
-          "xen_4_20": "8944.0",
-          "zvisor_vs_xen_pct": "+1881.57"
+          "metric": "irq.vtimer_isr_to_thread",
+          "bare_p50_ns": "17248.0",
+          "bare_p99_ns": "18208.0",
+          "bare_max_wcet_ns": "21424.0",
+          "guest_p50_ns": "280752.0",
+          "guest_p99_ns": "305872.0",
+          "guest_max_wcet_ns": "340688.0",
+          "p50_overhead_ns": "+263504.0"
+        }
+      ]
+    },
+    "footprint": {
+      "rows": [
+        {
+          "config": "native_el1_0vm",
+          "text_bytes": 69632,
+          "rodata_bytes": 7274,
+          "embedded_guest_bytes": 0,
+          "host_rom_excl_guest_bytes": 83898,
+          "host_ram_bytes": 432967,
+          "bss_bytes": 317167,
+          "noinit_bytes": 110696,
+          "rom_delta_vs_el1_bytes": 0,
+          "ram_delta_vs_el1_bytes": 0
         },
         {
-          "suite": "vmexit",
-          "metric": "timer.cntvct_pair",
-          "unit": "p50_ns",
-          "native": "320.0",
-          "zvisor": "320.0",
-          "xen_4_20": "320.0",
-          "zvisor_vs_xen_pct": "+0.00"
+          "config": "native_el2_0vm",
+          "text_bytes": 69632,
+          "rodata_bytes": 7330,
+          "embedded_guest_bytes": 0,
+          "host_rom_excl_guest_bytes": 83954,
+          "host_ram_bytes": 432903,
+          "bss_bytes": 317167,
+          "noinit_bytes": 110696,
+          "rom_delta_vs_el1_bytes": 56,
+          "ram_delta_vs_el1_bytes": -64
         },
         {
-          "suite": "kernel_latency",
-          "metric": "condvar.signal_wake_switch",
-          "unit": "p50_ns",
-          "native": "3193.0",
-          "zvisor": "3145.3",
-          "xen_4_20": "3298.2",
-          "zvisor_vs_xen_pct": "-4.64"
+          "config": "zvisor_host_0vm",
+          "text_bytes": 98304,
+          "rodata_bytes": 8388,
+          "embedded_guest_bytes": 0,
+          "host_rom_excl_guest_bytes": 113892,
+          "host_ram_bytes": 538143,
+          "bss_bytes": 372999,
+          "noinit_bytes": 157800,
+          "rom_delta_vs_el1_bytes": 29994,
+          "ram_delta_vs_el1_bytes": 105176
         },
         {
-          "suite": "kernel_latency",
-          "metric": "events.post",
-          "unit": "p50_ns",
-          "native": "1136.0",
-          "zvisor": "1132.9",
-          "xen_4_20": "1143.3",
-          "zvisor_vs_xen_pct": "-0.91"
+          "config": "zvisor_host_1vm_1vcpu",
+          "text_bytes": 102400,
+          "rodata_bytes": 54308,
+          "embedded_guest_bytes": 49232,
+          "host_rom_excl_guest_bytes": 111660,
+          "host_ram_bytes": 375907,
+          "bss_bytes": 328463,
+          "noinit_bytes": 40960,
+          "rom_delta_vs_el1_bytes": 27762,
+          "ram_delta_vs_el1_bytes": -57060
         },
         {
-          "suite": "kernel_latency",
-          "metric": "events.post_wake_switch",
-          "unit": "p50_ns",
-          "native": "3676.4",
-          "zvisor": "3417.3",
-          "xen_4_20": "3319.8",
-          "zvisor_vs_xen_pct": "+2.94"
+          "config": "zvisor_host_1vm_2vcpu_smp",
+          "text_bytes": 102400,
+          "rodata_bytes": 58308,
+          "embedded_guest_bytes": 53520,
+          "host_rom_excl_guest_bytes": 111372,
+          "host_ram_bytes": 384193,
+          "bss_bytes": 327205,
+          "noinit_bytes": 53248,
+          "rom_delta_vs_el1_bytes": 27474,
+          "ram_delta_vs_el1_bytes": -48774
         },
         {
-          "suite": "kernel_latency",
-          "metric": "events.wait_satisfied",
-          "unit": "p50_ns",
-          "native": "576.0",
-          "zvisor": "582.0",
-          "xen_4_20": "599.3",
-          "zvisor_vs_xen_pct": "-2.89"
+          "config": "zvisor_host_2vm_2vcpu",
+          "text_bytes": 102400,
+          "rodata_bytes": 70966,
+          "embedded_guest_bytes": 65688,
+          "host_rom_excl_guest_bytes": 111878,
+          "host_ram_bytes": 412473,
+          "bss_bytes": 356253,
+          "noinit_bytes": 53248,
+          "rom_delta_vs_el1_bytes": 27980,
+          "ram_delta_vs_el1_bytes": -20494
         },
         {
-          "suite": "kernel_latency",
-          "metric": "fifo.alloc_put",
-          "unit": "p50_ns",
-          "native": "1664.0",
-          "zvisor": "1638.0",
-          "xen_4_20": "1640.8",
-          "zvisor_vs_xen_pct": "-0.17"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "fifo.get",
-          "unit": "p50_ns",
-          "native": "492.2",
-          "zvisor": "502.0",
-          "xen_4_20": "493.5",
-          "zvisor_vs_xen_pct": "+1.72"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "fifo.get_after_alloc_put",
-          "unit": "p50_ns",
-          "native": "1564.2",
-          "zvisor": "1589.1",
-          "xen_4_20": "1565.5",
-          "zvisor_vs_xen_pct": "+1.51"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "fifo.put",
-          "unit": "p50_ns",
-          "native": "524.2",
-          "zvisor": "518.0",
-          "xen_4_20": "519.3",
-          "zvisor_vs_xen_pct": "-0.26"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "fifo.put_wake_switch",
-          "unit": "p50_ns",
-          "native": "2662.7",
-          "zvisor": "2729.3",
-          "xen_4_20": "2823.8",
-          "zvisor_vs_xen_pct": "-3.35"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "heap.free",
-          "unit": "p50_ns",
-          "native": "1068.2",
-          "zvisor": "1109.1",
-          "xen_4_20": "1053.5",
-          "zvisor_vs_xen_pct": "+5.28"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "heap.malloc",
-          "unit": "p50_ns",
-          "native": "1013.7",
-          "zvisor": "1030.0",
-          "xen_4_20": "1016.8",
-          "zvisor_vs_xen_pct": "+1.30"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "lifo.get",
-          "unit": "p50_ns",
-          "native": "492.2",
-          "zvisor": "502.0",
-          "xen_4_20": "493.5",
-          "zvisor_vs_xen_pct": "+1.72"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "lifo.put",
-          "unit": "p50_ns",
-          "native": "508.2",
-          "zvisor": "518.0",
-          "xen_4_20": "519.3",
-          "zvisor_vs_xen_pct": "-0.26"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "mutex.lock",
-          "unit": "p50_ns",
-          "native": "508.2",
-          "zvisor": "502.0",
-          "xen_4_20": "519.3",
-          "zvisor_vs_xen_pct": "-3.34"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "mutex.unlock",
-          "unit": "p50_ns",
-          "native": "540.2",
-          "zvisor": "534.0",
-          "xen_4_20": "535.3",
-          "zvisor_vs_xen_pct": "-0.25"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "semaphore.give",
-          "unit": "p50_ns",
-          "native": "492.2",
-          "zvisor": "486.0",
-          "xen_4_20": "503.3",
-          "zvisor_vs_xen_pct": "-3.44"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "semaphore.give_wake_switch",
-          "unit": "p50_ns",
-          "native": "2534.7",
-          "zvisor": "2601.3",
-          "xen_4_20": "2594.2",
-          "zvisor_vs_xen_pct": "+0.27"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "semaphore.take",
-          "unit": "p50_ns",
-          "native": "476.2",
-          "zvisor": "470.0",
-          "xen_4_20": "477.5",
-          "zvisor_vs_xen_pct": "-1.57"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "stack.pop",
-          "unit": "p50_ns",
-          "native": "524.2",
-          "zvisor": "620.9",
-          "xen_4_20": "525.5",
-          "zvisor_vs_xen_pct": "+18.16"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "stack.push",
-          "unit": "p50_ns",
-          "native": "501.7",
-          "zvisor": "588.9",
-          "xen_4_20": "503.3",
-          "zvisor_vs_xen_pct": "+17.00"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.abort",
-          "unit": "p50_ns",
-          "native": "1637.7",
-          "zvisor": "1420.9",
-          "xen_4_20": "1527.3",
-          "zvisor_vs_xen_pct": "-6.97"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.create",
-          "unit": "p50_ns",
-          "native": "940.2",
-          "zvisor": "933.1",
-          "xen_4_20": "1015.3",
-          "zvisor_vs_xen_pct": "-8.10"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.resume",
-          "unit": "p50_ns",
-          "native": "620.2",
-          "zvisor": "661.1",
-          "xen_4_20": "711.3",
-          "zvisor_vs_xen_pct": "-7.06"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.start",
-          "unit": "p50_ns",
-          "native": "1189.7",
-          "zvisor": "1372.9",
-          "xen_4_20": "1351.3",
-          "zvisor_vs_xen_pct": "+1.60"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.suspend",
-          "unit": "p50_ns",
-          "native": "796.2",
-          "zvisor": "661.1",
-          "xen_4_20": "823.3",
-          "zvisor_vs_xen_pct": "-19.70"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.yield_cooperative",
-          "unit": "p50_ns",
-          "native": "1660.4",
-          "zvisor": "1689.3",
-          "xen_4_20": "1735.8",
-          "zvisor_vs_xen_pct": "-2.68"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "thread.yield_preemptive",
-          "unit": "p50_ns",
-          "native": "1564.4",
-          "zvisor": "1609.3",
-          "xen_4_20": "1639.8",
-          "zvisor_vs_xen_pct": "-1.86"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "yield_queue.depth_1",
-          "unit": "p50_ns",
-          "native": "1638.7",
-          "zvisor": "1556.7",
-          "xen_4_20": "1495.8",
-          "zvisor_vs_xen_pct": "+4.07"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "yield_queue.depth_16",
-          "unit": "p50_ns",
-          "native": "1785.0",
-          "zvisor": "1817.3",
-          "xen_4_20": "1751.8",
-          "zvisor_vs_xen_pct": "+3.74"
-        },
-        {
-          "suite": "kernel_latency",
-          "metric": "yield_queue.depth_4",
-          "unit": "p50_ns",
-          "native": "1692.4",
-          "zvisor": "1620.7",
-          "xen_4_20": "1559.8",
-          "zvisor_vs_xen_pct": "+3.91"
+          "config": "zvisor_host_2vm_3vcpu",
+          "text_bytes": 102400,
+          "rodata_bytes": 83394,
+          "embedded_guest_bytes": 78064,
+          "host_rom_excl_guest_bytes": 111930,
+          "host_ram_bytes": 432823,
+          "bss_bytes": 363091,
+          "noinit_bytes": 65536,
+          "rom_delta_vs_el1_bytes": 28032,
+          "ram_delta_vs_el1_bytes": -144
         }
       ]
     }
