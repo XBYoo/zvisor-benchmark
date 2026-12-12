@@ -1,0 +1,9 @@
+metric,min_us,p50_us,mean_us,p99_us,max_us
+lifecycle.cold_boot_to_main,95089.46,95104.04,95140.5,95405.62,95405.62
+lifecycle.start_to_main,7017.79,7029.75,7064.9,7310.92,7310.92
+lifecycle.vm_create,88070.5,88072.83,88075.6,88094.71,88094.71
+lifecycle.vm_destroy,210.88,212.04,211.95,213.5,213.5
+lifecycle.vm_reset,87815.88,87819.08,87819.81,87827.25,87827.25
+lifecycle.vm_start_api,16.92,17.5,18.11,22.46,22.46
+lifecycle.vm_stop,1045.04,1079.17,1071.9,1092.58,1092.58
+lifecycle.warm_reboot_to_main,94846.79,94870.42,94890.92,95065.83,95065.83

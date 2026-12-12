@@ -1,0 +1,12 @@
+Secondary CPU core 1 (MPID:0x100) is up
+Secondary CPU core 2 (MPID:0x200) is up
+H,2,2,1,0x1
+B,1,24000000,0,1,500,1000,1
+IPC_L,ipc.shm_poll_rtt,1000,7,7,9.32,14,14
+IPC_L,ipc.doorbell_rtt,500,1883,1904,1903.07,1918,2387
+IPC_T,ipc.copy_64b,bytes,381717,12800
+IPC_T,ipc.copy_1k,bytes,389816,204800
+IPC_T,ipc.copy_4k,bytes,408891,819200
+IPC_T,ipc.copy_16k,bytes,447545,3276800
+IVSHMEM_IPC BENCHMARK COMPLETE
+ZVISOR BENCHMARK COMPLETE
