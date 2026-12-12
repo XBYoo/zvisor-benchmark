@@ -1,0 +1,5 @@
+B,1,24000000,0,1,500,2,1
+IRQ,irq.vtimer_isr_latency,500,0,0,0.14,1,1
+IRQ,irq.vtimer_isr_to_thread,500,14,14,14.00,14,14
+IRQ,irq.vtimer_e2e_wakeup,500,14,14,14.14,15,15
+IRQ_LATENCY BENCHMARK COMPLETE
