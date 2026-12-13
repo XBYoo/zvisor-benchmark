@@ -7,8 +7,8 @@
 #include <zvisor_bench/shm_console.h>
 
 #include <inttypes.h>
-#include <zephyr/arch/arm64/lib_helpers.h>
 #include <zephyr/kernel.h>
+#include <zephyr/arch/arm64/lib_helpers.h>
 #include <zephyr/sys/printk.h>
 
 void zvisor_bench_emit_metadata(uint32_t param0, uint32_t param1)

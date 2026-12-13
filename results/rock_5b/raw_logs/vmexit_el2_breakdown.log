@@ -1,0 +1,20 @@
+Secondary CPU core 1 (MPID:0x100) is up
+EL2_STAGE,mmio,400,524,2954,637,586,1156,480,8821,15158,24000000
+EL2_STAGE,hvc,400,516,5614,620,586,1122,464,1598,10520,24000000
+EL2_STAGE,sysreg,400,521,5602,617,586,1123,487,1629,10565,24000000
+H,1,1,1,0x1
+B,1,24000000,0,1,500,1,1
+V,timer.cntvct_pair,500,0,0,1.47,7,7
+V,hvc.null_nosys,500,252,259,282.53,266,11690
+V,hvc.psci_version,500,252,259,259.64,259,735
+V,hvc.psci_migrate_type,500,252,259,258.66,259,630
+V,sysreg.id_aa64pfr0_read,500,252,259,286.42,266,12222
+V,sysreg.id_aa64mmfr0_read,500,259,259,262.40,266,686
+V,sysreg.icc_sre_read,500,0,0,1.47,7,7
+V,sysreg.icc_sgi1r_noop,500,259,266,267.12,273,637
+V,mmio.gicd_typer_read,500,350,357,359.95,364,735
+V,mmio.ivshmem_ivpos_read,500,294,294,297.93,308,721
+V,mmio.ivshmem_intmask_write,500,294,294,296.75,301,672
+V,irq.vtimer_1tick_overrun,50,2,12,14.12,103,103
+VMEXIT BENCHMARK COMPLETE
+ZVISOR BENCHMARK COMPLETE

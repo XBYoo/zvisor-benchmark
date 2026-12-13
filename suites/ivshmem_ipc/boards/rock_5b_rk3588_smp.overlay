@@ -39,7 +39,7 @@
 		reg-names = "mmr", "shmem";
 		interrupt-parent = <&vm0_gic>;
 		interrupts = <GIC_SPI 16 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
-		status = "reserved";
+		status = "okay";
 	};
 };
 
@@ -70,14 +70,14 @@
 				device_type = "cpu";
 				timebase-frequency = <24000000>;
 				enable-method = "psci";
-				status = "reserved";
+				status = "okay";
 			};
 		};
 
 		vm1_psci: psci {
 			compatible = "arm,psci-0.2";
 			method = "hvc";
-			status = "reserved";
+			status = "okay";
 		};
 
 		vm1_timer: timer {
@@ -87,7 +87,7 @@
 				     <GIC_PPI 14 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>,
 				     <GIC_PPI 11 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>,
 				     <GIC_PPI 10 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
-			status = "reserved";
+			status = "okay";
 		};
 
 		vm1_gic: interrupt-controller@fe600000 {
@@ -97,14 +97,14 @@
 			interrupt-controller;
 			#interrupt-cells = <4>;
 			#address-cells = <1>;
-			status = "reserved";
+			status = "okay";
 		};
 
 		vm1_ram: memory@17000000 {
 			compatible = "mmio-sram";
 			reg = <0x0 0x17000000 0x0 0x00400000>;
 			device_type = "memory";
-			status = "reserved";
+			status = "okay";
 		};
 
 		vm1_ivshmem: ivshmem@a000000 {
@@ -114,7 +114,7 @@
 			reg-names = "mmr", "shmem";
 			interrupt-parent = <&vm1_gic>;
 			interrupts = <GIC_SPI 16 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
-			status = "reserved";
+			status = "okay";
 		};
 	};
 };

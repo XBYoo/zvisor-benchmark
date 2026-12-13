@@ -1,0 +1,145 @@
+{
+  "vmexit": {
+    "timer.cntvct_pair": {
+      "p50_ns": 320.0,
+      "p99_ns": 336.0
+    },
+    "hvc.null_nosys": {
+      "p50_ns": 13184.0,
+      "p99_ns": 17968.0
+    },
+    "hvc.psci_version": {
+      "p50_ns": 9328.0,
+      "p99_ns": 13920.0
+    },
+    "hvc.psci_migrate_type": {
+      "p50_ns": 9312.0,
+      "p99_ns": 13456.0
+    },
+    "sysreg.id_aa64pfr0_read": {
+      "p50_ns": 9136.0,
+      "p99_ns": 13408.0
+    },
+    "sysreg.id_aa64mmfr0_read": {
+      "p50_ns": 9168.0,
+      "p99_ns": 14800.0
+    },
+    "sysreg.icc_sre_read": {
+      "p50_ns": 320.0,
+      "p99_ns": 336.0
+    },
+    "sysreg.icc_sgi1r_noop": {
+      "p50_ns": 9600.0,
+      "p99_ns": 14656.0
+    },
+    "mmio.gicd_typer_read": {
+      "p50_ns": 11168.0,
+      "p99_ns": 15648.0
+    },
+    "mmio.uart_status_read": {
+      "p50_ns": 11952.0,
+      "p99_ns": 16464.0
+    },
+    "irq.vtimer_1tick_overrun": {
+      "p50_ns": 9376.0,
+      "p99_ns": 1009152.0
+    }
+  },
+  "mem_io": {
+    "mem.stream_copy_32k": {
+      "unit": "MiB/s",
+      "value": 8329.79705682281
+    },
+    "mem.stream_triad_32k": {
+      "unit": "MiB/s",
+      "value": 3188.1526275954793
+    },
+    "mem.stream_copy_256k": {
+      "unit": "MiB/s",
+      "value": 3657.6521829102317
+    },
+    "mem.stream_triad_256k": {
+      "unit": "MiB/s",
+      "value": 1843.7352648677631
+    },
+    "mem.stream_copy_2m": {
+      "unit": "MiB/s",
+      "value": 2888.504797987001
+    },
+    "mem.stream_triad_2m": {
+      "unit": "MiB/s",
+      "value": 1853.514007700424
+    },
+    "mem.ptr_chase_4m": {
+      "unit": "ops/s",
+      "value": 1232576.5201745857
+    },
+    "mem.tlb_page_walk_8m": {
+      "unit": "ops/s",
+      "value": 1135730.1880136817
+    },
+    "mmu.tlbi_refill_32p": {
+      "unit": "ops/s",
+      "value": 23552.350091175857
+    },
+    "mem.k_heap_alloc_free": {
+      "unit": "ops/s",
+      "value": 363567.1087293685
+    },
+    "mem.k_mem_slab_alloc_free": {
+      "unit": "ops/s",
+      "value": 879109.3792109339
+    },
+    "io.emulated_gicd_read": {
+      "unit": "ops/s",
+      "value": 89930.90428761774
+    },
+    "io.emulated_uart_status_read": {
+      "unit": "ops/s",
+      "value": 84970.25701123578
+    }
+  },
+  "irq_latency": {
+    "irq.vtimer_isr_latency": {
+      "p50_ns": 0.0,
+      "p99_ns": 136752.0,
+      "max_ns": 246608.0
+    },
+    "irq.vtimer_isr_to_thread": {
+      "p50_ns": 19248.0,
+      "p99_ns": 30688.0,
+      "max_ns": 212368.0
+    },
+    "irq.vtimer_e2e_wakeup": {
+      "p50_ns": 19856.0,
+      "p99_ns": 161856.0,
+      "max_ns": 262400.0
+    }
+  },
+  "smp_guest": {
+    "smp.cross_cpu_ipi_pingpong": {
+      "unit": "ops/s",
+      "value": 3574.9757134024912
+    },
+    "smp.spinlock_2cpu": {
+      "unit": "ops/s",
+      "value": 2440848.4779845234
+    },
+    "smp.alu_1vcpu": {
+      "unit": "ops/s",
+      "value": 276865536.5975263
+    },
+    "smp.alu_2vcpu": {
+      "unit": "ops/s",
+      "value": 546121727.4747725
+    },
+    "smp.mem_copy_1vcpu": {
+      "unit": "MiB/s",
+      "value": 2596.0189530151724
+    },
+    "smp.mem_copy_2vcpu": {
+      "unit": "MiB/s",
+      "value": 5130.878447437229
+    }
+  }
+}

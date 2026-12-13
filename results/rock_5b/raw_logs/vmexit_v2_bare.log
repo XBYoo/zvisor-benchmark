@@ -1,0 +1,10 @@
+B,1,24000000,0,1,500,0,1
+V,timer.cntvct_pair,500,0,0,1.44,7,7
+V,sysreg.id_aa64pfr0_read,500,0,0,1.27,7,7
+V,sysreg.id_aa64mmfr0_read,500,0,0,1.28,7,7
+V,sysreg.icc_sre_read,500,0,0,1.47,7,7
+V,sysreg.icc_sgi1r_noop,500,0,7,4.21,7,7
+V,mmio.gicd_typer_read,500,0,7,5.48,7,7
+V,mmio.uart_status_read,500,7,7,7.47,14,14
+V,irq.vtimer_1tick_overrun,50,2,2,4.84,61,61
+VMEXIT BENCHMARK COMPLETE

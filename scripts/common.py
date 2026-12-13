@@ -130,6 +130,7 @@ class RemoteContext:
         sysbuild: bool = False,
         cmake_args: list[str] | tuple[str, ...] = (),
         timeout: int = 300,
+        zephyr_base: str | None = None,
     ) -> str:
         """Run `west build` inside the remote container and return remote build path."""
         self.sync_repo()
@@ -149,6 +150,8 @@ class RemoteContext:
             parts.append("--")
             parts.extend(cmake_args)
         inner = " ".join(shlex.quote(p) for p in parts)
+        if zephyr_base:
+            inner = f"ZEPHYR_BASE={shlex.quote(zephyr_base)} " + inner
         res = self.ssh(self.podman_cmd(inner), timeout=timeout, check=False)
         if res.returncode != 0:
             raise RuntimeError(
@@ -566,6 +569,37 @@ def parse_latency_records(text: str, prefix: str, complete_marker: str) -> dict[
 
 def parse_vmexit(text: str) -> dict[str, Any]:
     return parse_latency_records(text, "V", "VMEXIT BENCHMARK COMPLETE")
+
+
+def parse_irq_latency(text: str) -> dict[str, Any]:
+    return parse_latency_records(text, "IRQ", "IRQ_LATENCY BENCHMARK COMPLETE")
+
+
+def parse_host_regression(text: str) -> dict[str, Any]:
+    """Parse batched HR,name,samples,batch,min_ns,p50_ns,mean_ns,p99_ns,max_ns records."""
+    clean = strip_ansi(text)
+    if "HOST_REGRESSION BENCHMARK COMPLETE" not in clean:
+        raise ValueError("host_regression missing HOST_REGRESSION BENCHMARK COMPLETE")
+    meta, host = parse_metadata_and_host(clean)
+    freq_hz = meta["counter_hz"] if meta else 62500000
+    metrics: dict[str, dict[str, float]] = {}
+    for raw in clean.splitlines():
+        line = raw.strip()
+        if line.startswith("HR,"):
+            p = line.split(",")
+            if len(p) == 9:
+                metrics[p[1]] = {
+                    "samples": int(p[2]),
+                    "batch": int(p[3]),
+                    "min_ns": float(p[4]),
+                    "p50_ns": float(p[5]),
+                    "mean_ns": float(p[6]),
+                    "p99_ns": float(p[7]),
+                    "max_ns": float(p[8]),
+                }
+    if not metrics:
+        raise ValueError("host_regression parsed 0 HR, records")
+    return {"metrics": metrics, "freq_hz": freq_hz, "meta": meta, "host": host}
 
 
 def parse_rate_records(text: str, prefix: str, complete_marker: str) -> dict[str, Any]:

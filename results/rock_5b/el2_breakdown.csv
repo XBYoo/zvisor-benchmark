@@ -1,0 +1,4 @@
+trap_class,samples,s0_host_save_ns,s1_vgic_load_ns,s2_guest_load_ns,s4_guest_save_host_el1_ns,s5_vgic_save_ns,s6_host_el2_restore_ns,s7_host_c_dispatch_ns,total_el2_ns,counter_hz
+mmio,400,524,2954,637,586,1156,480,8821,15158,24000000
+hvc,400,516,5614,620,586,1122,464,1598,10520,24000000
+sysreg,400,521,5602,617,586,1123,487,1629,10565,24000000
