@@ -36,7 +36,7 @@
 			device_type = "cpu";
 			timebase-frequency = <62500000>;
 			enable-method = "psci";
-			status = "reserved";
+			status = "okay";
 		};
 	};
 };

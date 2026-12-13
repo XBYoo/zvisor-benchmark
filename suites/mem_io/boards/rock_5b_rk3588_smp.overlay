@@ -31,6 +31,6 @@
 		reg-names = "mmr", "shmem";
 		interrupt-parent = <&vm0_gic>;
 		interrupts = <GIC_SPI 16 IRQ_TYPE_EDGE IRQ_DEFAULT_PRIORITY>;
-		status = "reserved";
+		status = "okay";
 	};
 };

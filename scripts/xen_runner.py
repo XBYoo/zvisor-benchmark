@@ -38,6 +38,7 @@ def build_xen_payload(
     build_subdir: str,
     payload_rel: str,
     extra_cmake: tuple[str, ...] = (),
+    board: str = "qemu_cortex_a53",
 ) -> str:
     cmake_args = [
         "-DEXTRA_CONF_FILE=/ws/zvisor-benchmark/common/xen_dom0less.conf",
@@ -47,7 +48,7 @@ def build_xen_payload(
     bdir = ctx.west_build(
         build_subdir,
         payload_rel,
-        board="qemu_cortex_a53",
+        board=board,
         sysbuild=False,
         cmake_args=cmake_args,
     )
@@ -61,9 +62,11 @@ def run_xen_dom0less(
     dtb_subdir: str,
     done_markers: tuple[str, ...],
     timeout: int = 120,
+    domu_cpus: int = 1,
 ) -> str:
+    qemu_smp = max(2, domu_cpus + 1)
     if not ctx.cpu_list:
-        ctx.audit_and_pick_cpus(4)
+        ctx.audit_and_pick_cpus(max(4, qemu_smp))
     cpu_list = ctx.cpu_list
     dtb_dir = f"{ctx.ws}/builds/{dtb_subdir}"
     py_script = f"""
@@ -82,7 +85,7 @@ qemu = {json.dumps(ctx.qemu)}
 subprocess.run([
     qemu,
     "-machine", f"virt,secure=off,virtualization=on,gic-version=3,dtb-randomness=off,dumpdtb={{raw_dtb}}",
-    "-cpu", "cortex-a53", "-smp", "2", "-m", "512M",
+    "-cpu", "cortex-a53", "-smp", "{qemu_smp}", "-m", "512M",
 ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 subprocess.run(["dtc", "-I", "dtb", "-O", "dts", "-o", str(raw_dts), str(raw_dtb)],
                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -100,7 +103,7 @@ domu = f'''
             #address-cells = <2>;
             #size-cells = <2>;
             memory = <0x0 0x4000>;
-            cpus = <1>;
+            cpus = <{domu_cpus}>;
             vpl011;
 
             module@{XEN_LOAD_ADDR:x} {{{{
@@ -119,7 +122,7 @@ argv = [
     "taskset", "--cpu-list", {json.dumps(cpu_list)},
     qemu,
     "-machine", "virt,secure=off,virtualization=on,gic-version=3,dtb-randomness=off",
-    "-cpu", "cortex-a53", "-smp", "2", "-m", "512M",
+    "-cpu", "cortex-a53", "-smp", "{qemu_smp}", "-m", "512M",
     "-accel", "tcg,thread=multi", "-display", "none", "-monitor", "none", "-serial", "stdio",
     "-kernel", {json.dumps(XEN_IMAGE_REMOTE)},
     "-dtb", str(out_dtb),
@@ -247,5 +250,77 @@ def run_xen_suite(ctx: bench.RemoteContext, repeats: int = 3, coremark_iters: in
             "p99_ns": statistics.median(r[k]["p99_ns"] for r in vmx_runs),
         }
     out["vmexit"] = vmx_med
+
+    # 5. Xen mem_io (STREAM, 8 MiB Stage-2 TLB walk, TLBI refill, emulated GICD/vPL011)
+    mem_bin = build_xen_payload(
+        ctx,
+        "xen_mem_io",
+        "suites/mem_io/payload",
+        extra_cmake=("-DCONFIG_ZVISOR_MEM_IO_XEN_MODE=y",),
+    )
+    mem_runs = []
+    for _ in range(repeats):
+        txt = run_xen_dom0less(
+            ctx,
+            guest_bin=mem_bin,
+            dtb_subdir="xen_dtb_mem_io",
+            done_markers=("MEM_IO BENCHMARK COMPLETE",),
+            timeout=180,
+        )
+        mem_runs.append(bench.parse_rate_records(txt, "M", "MEM_IO BENCHMARK COMPLETE")["metrics"])
+    mem_med: dict[str, dict[str, Any]] = {}
+    for k in mem_runs[0]:
+        mem_med[k] = {
+            "unit": mem_runs[0][k]["unit"],
+            "value": statistics.median(r[k]["value"] for r in mem_runs),
+        }
+    out["mem_io"] = mem_med
+
+    # 6. Xen irq_latency (vTimer ISR & E2E wakeup WCET)
+    irq_bin = build_xen_payload(ctx, "xen_irq_latency", "suites/irq_latency/payload")
+    irq_runs = []
+    for _ in range(repeats):
+        txt = run_xen_dom0less(
+            ctx,
+            guest_bin=irq_bin,
+            dtb_subdir="xen_dtb_irq_latency",
+            done_markers=("IRQ_LATENCY BENCHMARK COMPLETE",),
+            timeout=120,
+        )
+        irq_runs.append(bench.parse_irq_latency(txt)["metrics"])
+    irq_med: dict[str, dict[str, float]] = {}
+    for k in irq_runs[0]:
+        irq_med[k] = {
+            "p50_ns": statistics.median(r[k]["p50_ns"] for r in irq_runs),
+            "p99_ns": statistics.median(r[k]["p99_ns"] for r in irq_runs),
+            "max_ns": statistics.median(r[k]["max_ns"] for r in irq_runs),
+        }
+    out["irq_latency"] = irq_med
+
+    # 7. Xen 2-vCPU smp_guest (ALU, spinlock, cross-vCPU IPI, 2-vCPU memcpy)
+    smp_bin = build_xen_payload(
+        ctx,
+        "xen_smp_guest",
+        "suites/smp_guest/payload",
+        board="qemu_cortex_a53/qemu_cortex_a53/smp",
+    )
+    smp_runs = []
+    for _ in range(repeats):
+        txt = run_xen_dom0less(
+            ctx,
+            guest_bin=smp_bin,
+            dtb_subdir="xen_dtb_smp_guest",
+            done_markers=("SMP_GUEST BENCHMARK COMPLETE",),
+            timeout=180,
+            domu_cpus=2,
+        )
+        smp_runs.append(bench.parse_rate_records(txt, "SMP", "SMP_GUEST BENCHMARK COMPLETE")["metrics"])
+    smp_med: dict[str, dict[str, Any]] = {}
+    for k in smp_runs[0]:
+        smp_med[k] = {
+            "unit": smp_runs[0][k]["unit"],
+            "value": statistics.median(r[k]["value"] for r in smp_runs),
+        }
+    out["smp_guest"] = smp_med
 
     return out

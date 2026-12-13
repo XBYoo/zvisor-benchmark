@@ -6,11 +6,11 @@
 #include <zvisor_bench/ramlog.h>
 
 #include <string.h>
+#include <zephyr/kernel.h>
 #include <zephyr/arch/arm64/lib_helpers.h>
 #include <zephyr/device.h>
 #include <zephyr/drivers/pm_cpu_ops.h>
 #include <zephyr/init.h>
-#include <zephyr/kernel.h>
 #include <zephyr/spinlock.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/barrier.h>
@@ -46,7 +46,8 @@ static bool line_is_pass(const char *s)
 	       strstr(s, "LIFECYCLE_BOOT BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "IRQ_LATENCY BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "MULTI_VM BENCHMARK COMPLETE") != NULL ||
-	       strstr(s, "SMP_GUEST BENCHMARK COMPLETE") != NULL;
+	       strstr(s, "SMP_GUEST BENCHMARK COMPLETE") != NULL ||
+	       strstr(s, "HOST_REGRESSION BENCHMARK COMPLETE") != NULL;
 }
 
 static bool line_is_fail(const char *s)

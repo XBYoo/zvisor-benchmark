@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor Mem/IO Benchmark Payload"
+
+source "Kconfig.zephyr"
+
+config ZVISOR_MEM_IO_XEN_MODE
+	bool "Use Xen Dom0less GICD/MMIO addresses"
+	default n
+
