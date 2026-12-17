@@ -47,7 +47,8 @@ static bool line_is_pass(const char *s)
 	       strstr(s, "IRQ_LATENCY BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "MULTI_VM BENCHMARK COMPLETE") != NULL ||
 	       strstr(s, "SMP_GUEST BENCHMARK COMPLETE") != NULL ||
-	       strstr(s, "HOST_REGRESSION BENCHMARK COMPLETE") != NULL;
+	       strstr(s, "HOST_REGRESSION BENCHMARK COMPLETE") != NULL ||
+	       strstr(s, "HOST_INTERFERENCE BENCHMARK COMPLETE") != NULL;
 }
 
 static bool line_is_fail(const char *s)

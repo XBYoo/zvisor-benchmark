@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "ZVisor Host Interference Benchmark"
+
+config ZVISOR_BENCH_HOST_LOAD
+	bool "Run active Zephyr host scheduler and timer load on host CPU"
+	default n
+	help
+	  When enabled, spawns background host worker threads and a 1 ms
+	  periodic timer pinned to the host CPU while the guest runs on its
+	  own isolated physical CPU, quantifying RFC #129322 Challenge 3
+	  host-to-guest involuntary VMExit and real-time jitter interference.
+
+source "Kconfig.zephyr"

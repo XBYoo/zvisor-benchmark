@@ -24,31 +24,36 @@
 #define SWITCH_BATCH 250U
 
 static uint64_t sample_ns_x100[HR_SAMPLES];
-static volatile uint64_t sink_u64;
+static volatile uint64_t sink_u64 __aligned(64);
 
-K_SEM_DEFINE(hr_sem, 0, 1);
-K_MUTEX_DEFINE(hr_mutex);
-K_FIFO_DEFINE(hr_fifo);
-K_LIFO_DEFINE(hr_lifo);
-K_EVENT_DEFINE(hr_event);
+/*
+ * Pin every kernel object to its own 64-byte cache line so linker layout
+ * differences between unmodified vanilla Zephyr and ZVisor-integrated builds
+ * never introduce cache-line-straddling artifacts on Cortex-A55/A76.
+ */
+static struct k_sem hr_sem __aligned(64);
+static struct k_mutex hr_mutex __aligned(64);
+static struct k_fifo hr_fifo __aligned(64);
+static struct k_lifo hr_lifo __aligned(64);
+static struct k_event hr_event __aligned(64);
 K_HEAP_DEFINE(hr_heap, 16384);
-K_MEM_SLAB_DEFINE_STATIC(hr_slab, 64, 16, 8);
+K_MEM_SLAB_DEFINE_STATIC(hr_slab, 64, 16, 64);
 
 struct hr_item {
 	void *fifo_reserved;
 	uint32_t val;
 };
 
-static struct hr_item hr_node = { .val = 42U };
+static struct hr_item hr_node __aligned(64) = { .val = 42U };
 
 /* Cooperative peer for yield & semaphore ping-pong context switch */
 K_THREAD_STACK_DEFINE(peer_stack, 4096);
-static struct k_thread peer_thread;
-static K_SEM_DEFINE(pp_ping, 0, 1);
-static K_SEM_DEFINE(pp_pong, 0, 1);
-static K_SEM_DEFINE(yield_start, 0, 1);
-static K_SEM_DEFINE(yield_done, 0, 1);
-static volatile uint32_t peer_mode; /* 0 = exit, 1 = pingpong, 2 = yield */
+static struct k_thread peer_thread __aligned(64);
+static struct k_sem pp_ping __aligned(64);
+static struct k_sem pp_pong __aligned(64);
+static struct k_sem yield_start __aligned(64);
+static struct k_sem yield_done __aligned(64);
+static volatile uint32_t peer_mode __aligned(64); /* 0 = exit, 1 = pingpong, 2 = yield */
 static volatile uint32_t peer_iters;
 
 static void peer_entry(void *p1, void *p2, void *p3)
@@ -141,6 +146,16 @@ static void emit_hr(const char *name, uint32_t batch)
 int main(void)
 {
 	uint64_t freq = read_cntfrq_el0();
+
+	k_sem_init(&hr_sem, 0, 1);
+	k_mutex_init(&hr_mutex);
+	k_fifo_init(&hr_fifo);
+	k_lifo_init(&hr_lifo);
+	k_event_init(&hr_event);
+	k_sem_init(&pp_ping, 0, 1);
+	k_sem_init(&pp_pong, 0, 1);
+	k_sem_init(&yield_start, 0, 1);
+	k_sem_init(&yield_done, 0, 1);
 
 	zvisor_bench_emit_metadata(HR_SAMPLES, HR_BATCH);
 

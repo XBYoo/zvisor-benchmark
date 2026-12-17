@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* RFC #129322 Challenge 3: pin Guest vCPU 0 to boot CPU 0 (EL2 timer owner) */
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &{/cpus/cpu@0}>;
+};
