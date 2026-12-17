@@ -1,0 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+&vm0 {
+	zephyr,zvisor-vcpus = <&vm0_cpu0 &{/cpus/cpu@0}>;
+};
