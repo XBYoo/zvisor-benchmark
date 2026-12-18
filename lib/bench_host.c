@@ -51,14 +51,14 @@ struct vm_summary {
 	bool all_stopped;
 };
 
-static void inspect_vm_cb(const struct zvisor_vm *vm, void *user_data)
+static int inspect_vm_cb(const struct zvisor_vm *vm, void *user_data)
 {
 	struct vm_summary *sum = user_data;
 	struct zvisor_vm_status st;
 
 	if (zvisor_vm_status_get(vm, &st) != 0) {
 		sum->faulted = true;
-		return;
+		return 0;
 	}
 	sum->vm_count++;
 	sum->total_vcpus += st.vcpu_count;
@@ -71,9 +71,10 @@ static void inspect_vm_cb(const struct zvisor_vm *vm, void *user_data)
 	if (st.state != ZVISOR_VM_STOPPED) {
 		sum->all_stopped = false;
 	}
+	return 0;
 }
 
-static void stop_vm_cb(const struct zvisor_vm *vm, void *user_data)
+static int stop_vm_cb(const struct zvisor_vm *vm, void *user_data)
 {
 	int *first_err = user_data;
 	struct zvisor_vm_status st;
@@ -85,6 +86,7 @@ static void stop_vm_cb(const struct zvisor_vm *vm, void *user_data)
 			*first_err = ret;
 		}
 	}
+	return 0;
 }
 
 static bool has_done_marker(const char *buf, size_t len, const struct zvisor_bench_host_cfg *cfg)
